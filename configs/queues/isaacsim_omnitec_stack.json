@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "codex_model": "gpt-6.1-sol",
+  "environments": {
+    "isaac": {
+      "benchmark": "isaacsim-omnitec",
+      "env_root": "/home/whaly/omnitech_ws/GPT-Gear-IsaacSim",
+      "sim_python": "/usr/bin/python3"
+    }
+  },
+  "episodes": [
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 0
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 1
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 2
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 3
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 4
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 5
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 6
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 7
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 8
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 9
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 10
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 11
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 12
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 13
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 14
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 15
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 16
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 17
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 18
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox",
+      "seed": 19
+    }
+  ]
+}

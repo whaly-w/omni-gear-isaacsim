@@ -1,0 +1,213 @@
+{
+  "version": 2,
+  "codex_model": "gpt-6.1-sol",
+  "environments": {
+    "isaac": {
+      "benchmark": "isaacsim-omnitec",
+      "env_root": "/home/whaly/omnitech_ws/GPT-Gear-IsaacSim",
+      "sim_python": "/usr/bin/python3"
+    }
+  },
+  "episodes": [
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 0
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 1
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 2
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 3
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 4
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 5
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 6
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 7
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 8
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 9
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 10
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 11
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 12
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 13
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 14
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 15
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 16
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 17
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 18
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 19
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 20
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 21
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 22
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 23
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 24
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 25
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 26
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 27
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 28
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 29
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 30
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 31
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 32
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 33
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 34
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 35
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 36
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 37
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 38
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_twohand",
+      "seed": 39
+    }
+  ]
+}

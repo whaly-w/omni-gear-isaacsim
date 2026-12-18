@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "codex_model": "gpt-6.1-sol",
+  "environments": {
+    "isaac": {
+      "benchmark": "isaacsim-omnitec",
+      "env_root": "/home/whaly/omnitech_ws/GPT-Gear-IsaacSim",
+      "sim_python": "/usr/bin/python3"
+    }
+  },
+  "episodes": [
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 0
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 1
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 2
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 3
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 4
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 5
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 6
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 7
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 8
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 9
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 10
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 11
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 12
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 13
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 14
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 15
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 16
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 17
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 18
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 19
+    }
+  ]
+}

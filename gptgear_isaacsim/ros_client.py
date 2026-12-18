@@ -1,0 +1,229 @@
+"""ROS 2 client for the Isaac Sim omnitec-bot stacking environment.
+
+The agent side never imports Isaac Sim: it only sees the topics declared in ``layout.TOPICS``.
+rclpy spins in a background thread; public methods are safe to call from the owner thread.
+"""
+from __future__ import annotations
+
+import threading
+import time
+
+import numpy as np
+
+from . import layout as L
+
+
+class RosEnvClient:
+    def __init__(self, node_name: str = "gptgear_omnitec_client", namespace: str | None = None):
+        """namespace: the sim's ROS namespace; None -> $OMNITEC_ROS_NAMESPACE or /omnitec_bot."""
+        import rclpy
+        from geometry_msgs.msg import PoseArray
+        from rclpy.executors import SingleThreadedExecutor
+        from rclpy.qos import qos_profile_sensor_data
+        from sensor_msgs.msg import CameraInfo, Image, JointState
+        from rosgraph_msgs.msg import Clock
+        from rclpy.qos import DurabilityPolicy, QoSProfile
+        from std_msgs.msg import Int32, String
+
+        self._JointState, self._Int32 = JointState, Int32
+        if not rclpy.ok():
+            rclpy.init()
+        self._owns_rclpy = True
+        self.namespace = L.normalize_namespace(namespace)
+        self.topics = T = L.topics(self.namespace)
+        self.node = rclpy.create_node(node_name, namespace=self.namespace)
+        self._lock = threading.Lock()
+        self._joint_state = None
+        self._joint_stamp = 0.0
+        self._images: dict[str, tuple[np.ndarray, float]] = {}
+        self._infos: dict[str, np.ndarray] = {}
+        self._objects = None
+        self._reset_done = None
+        self._sim_time = None  # latest <ns>/clock, seconds
+        self._scene = None  # scene name the sim announced (latched topic)
+
+        n = self.node
+        n.create_subscription(JointState, T["joint_states"], self._on_joints, 10)
+        n.create_subscription(PoseArray, T["object_poses"], self._on_objects, 10)
+        n.create_subscription(Int32, T["reset_done"], self._on_reset_done, 10)
+        n.create_subscription(Clock, T["clock"], self._on_clock, qos_profile_sensor_data)
+        n.create_subscription(String, T["scene"], self._on_scene,
+                              QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        for cam in L.CAMERAS:
+            n.create_subscription(Image, T[cam + "/image"],
+                                  lambda m, c=cam: self._on_image(c, m), qos_profile_sensor_data)
+            n.create_subscription(CameraInfo, T[cam + "/info"],
+                                  lambda m, c=cam: self._on_info(c, m), qos_profile_sensor_data)
+        self._cmd_pub = n.create_publisher(JointState, T["joint_command"], 10)
+        self._reset_pub = n.create_publisher(Int32, T["reset"], 10)
+
+        self._executor = SingleThreadedExecutor()
+        self._executor.add_node(n)
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._spin, daemon=True)
+        self._thread.start()
+
+    # ------------------------------------------------------------------ callbacks
+    def _spin(self):
+        while not self._stop.is_set():
+            self._executor.spin_once(timeout_sec=0.05)
+
+    def _on_joints(self, m):
+        with self._lock:
+            self._joint_state = dict(zip(m.name, zip(m.position, m.velocity or [0.0] * len(m.name))))
+            self._joint_stamp = time.monotonic()
+
+    def _on_scene(self, m):
+        with self._lock:
+            self._scene = m.data
+
+    @property
+    def scene(self) -> str | None:
+        """Scene the simulation built (gptgear_isaacsim.layout.SCENES key), once announced."""
+        with self._lock:
+            return self._scene
+
+    def _on_objects(self, m):
+        with self._lock:
+            self._objects = [np.array([p.position.x, p.position.y, p.position.z,
+                                       p.orientation.w, p.orientation.x, p.orientation.y, p.orientation.z])
+                             for p in m.poses]
+
+    def _on_clock(self, m):
+        with self._lock:
+            self._sim_time = m.clock.sec + m.clock.nanosec * 1e-9
+
+    def sim_time(self):
+        """Simulation time of this sim (from its clock topic), or None before the first message."""
+        with self._lock:
+            return self._sim_time
+
+    def _on_reset_done(self, m):
+        with self._lock:
+            self._reset_done = int(m.data)
+
+    def _on_image(self, cam, m):
+        if m.encoding not in ("rgb8", "rgba8", "bgr8"):
+            return
+        channels = 4 if m.encoding == "rgba8" else 3
+        img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.width, -1)[..., :channels]
+        img = img[..., :3]
+        if m.encoding == "bgr8":
+            img = img[..., ::-1]
+        with self._lock:
+            self._images[cam] = (np.ascontiguousarray(img), time.monotonic())
+
+    def _on_info(self, cam, m):
+        with self._lock:
+            self._infos[cam] = (np.array(m.k, float).reshape(3, 3), (m.height, m.width))
+
+    # ------------------------------------------------------------------ queries
+    def joint_positions(self) -> dict[str, float]:
+        with self._lock:
+            if self._joint_state is None:
+                raise RuntimeError("no joint_states received")
+            return {k: v[0] for k, v in self._joint_state.items()}
+
+    def joint_velocities(self) -> dict[str, float]:
+        with self._lock:
+            return {k: v[1] for k, v in (self._joint_state or {}).items()}
+
+    def object_poses(self) -> dict[str, np.ndarray] | None:
+        """Ground-truth object poses by name (base frame). For success evaluation only, never for the policy."""
+        with self._lock:
+            names = L.SCENES.get(self._scene or "")
+            if self._objects is None or names is None or len(self._objects) != len(names):
+                return None
+            return {name: pose.copy() for name, pose in zip(names, self._objects)}
+
+    def camera_info(self, cam: str):
+        with self._lock:
+            return self._infos.get(cam)
+
+    def latest_images(self) -> dict[str, tuple[np.ndarray, float]]:
+        with self._lock:
+            return dict(self._images)
+
+    def fresh_images(self, after: float, timeout: float = 30.0) -> dict[str, np.ndarray]:
+        """Wait for one image per camera received after monotonic time ``after``."""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            imgs = self.latest_images()
+            if all(c in imgs and imgs[c][1] > after for c in L.CAMERAS):
+                return {c: imgs[c][0] for c in L.CAMERAS}
+            time.sleep(0.01)
+        raise TimeoutError("camera images not received from Isaac Sim (is scripts/omnitec_stack_env.py running?)")
+
+    # ------------------------------------------------------------------ commands
+    def wait_ready(self, timeout: float = 60.0):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            with self._lock:
+                ok = (self._joint_state is not None and self._objects is not None and self._scene is not None
+                      and all(c in self._images for c in L.CAMERAS) and all(c in self._infos for c in L.CAMERAS))
+            if ok:
+                return
+            time.sleep(0.05)
+        raise TimeoutError("Isaac Sim environment topics not available; start scripts/omnitec_stack_env.py --namespace " + self.namespace)
+
+    def reset(self, seed: int, timeout: float = 120.0, resend: float = 10.0):
+        """Ask the sim for layout ``seed`` and wait for its acknowledgement.
+
+        The sim ignores repeats of a reset it is still settling, so resending only covers lost messages.
+        """
+        with self._lock:
+            self._reset_done = None
+        self._reset_pub.publish(self._Int32(data=int(seed)))
+        deadline = time.monotonic() + timeout
+        next_publish = time.monotonic() + resend
+        while time.monotonic() < deadline:
+            with self._lock:
+                if self._reset_done == int(seed):
+                    return
+            if time.monotonic() > next_publish:  # tolerate a lost message
+                self._reset_pub.publish(self._Int32(data=int(seed)))
+                next_publish = time.monotonic() + resend
+            time.sleep(0.02)
+        raise TimeoutError("environment reset not acknowledged")
+
+    def command(self, targets: dict[str, float]):
+        msg = self._JointState()
+        msg.header.stamp = self.node.get_clock().now().to_msg()
+        msg.name = list(targets)
+        msg.position = [float(v) for v in targets.values()]
+        self._cmd_pub.publish(msg)
+
+    def wait_settled(self, targets: dict[str, float], *, tol: float = 0.01, vel_tol: float = 0.05,
+                     timeout: float = 4.0, settle_names=None) -> bool:
+        """Wait until the commanded joints reach their targets (or stop moving).
+
+        ``timeout`` and the stillness windows are in *simulation* seconds (this sim's clock topic), so a
+        sim slowed down by load, e.g. several instances on one machine, still gets the same physics time
+        per step. A generous wall-clock cap (20x) guards against a stopped simulation.
+        """
+        names = list(settle_names or targets)
+        now = self.sim_time
+        if now() is None:  # no clock yet: fall back to wall time
+            now = time.monotonic
+        start, wall_cap = now(), time.monotonic() + 20.0 * timeout
+        still_since = None
+        while now() - start < timeout and time.monotonic() < wall_cap:
+            time.sleep(0.02)
+            q, dq = self.joint_positions(), self.joint_velocities()
+            err = max(abs(q[n] - targets[n]) for n in names if n in targets)
+            vel = max(abs(dq.get(n, 0.0)) for n in names)
+            if err < tol and vel < vel_tol:
+                return True
+            if vel < vel_tol and now() - start > 0.3:
+                still_since = still_since or now()
+                if now() - still_since > 0.3:  # blocked (e.g. fingers on a box)
+                    return False
+            else:
+                still_since = None
+        return False
+
+    def close(self):
+        self._stop.set()
+        self._thread.join(timeout=2)
+        self._executor.shutdown()
+        self.node.destroy_node()

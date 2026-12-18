@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "codex_model": "gpt-6.1-sol",
+  "environments": {
+    "isaac": {
+      "benchmark": "isaacsim-omnitec",
+      "env_root": "/home/whaly/omnitech_ws/GPT-Gear-IsaacSim",
+      "sim_python": "/usr/bin/python3"
+    }
+  },
+  "episodes": [
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 0
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 1
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 2
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 3
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 4
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 5
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 6
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 7
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 8
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 9
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 10
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 11
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 12
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 13
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 14
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 15
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 16
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 17
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 18
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 19
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 20
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 21
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 22
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 23
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 24
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 25
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 26
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 27
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 28
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_boxinbox",
+      "seed": 29
+    }
+  ]
+}

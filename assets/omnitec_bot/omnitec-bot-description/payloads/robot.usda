@@ -1,0 +1,257 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "tn__omnitecbot_bF"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "tn__omnitecbot_bF" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </tn__omnitecbot_bF/Physics/root_joint>,
+        </tn__omnitecbot_bF/Physics/left_arm_shoulder_pan>,
+        </tn__omnitecbot_bF/Physics/right_arm_shoulder_pan>,
+        </tn__omnitecbot_bF/Physics/left_arm_shoulder_lift>,
+        </tn__omnitecbot_bF/Physics/left_arm_elbow_flex>,
+        </tn__omnitecbot_bF/Physics/left_arm_wrist_flex>,
+        </tn__omnitecbot_bF/Physics/left_arm_wrist_roll>,
+        </tn__omnitecbot_bF/Physics/left_arm_right_finger>,
+        </tn__omnitecbot_bF/Physics/left_arm_left_finger>,
+        </tn__omnitecbot_bF/Physics/left_arm_camera_fixed_joint>,
+        </tn__omnitecbot_bF/Physics/right_arm_shoulder_lift>,
+        </tn__omnitecbot_bF/Physics/right_arm_elbow_flex>,
+        </tn__omnitecbot_bF/Physics/right_arm_wrist_flex>,
+        </tn__omnitecbot_bF/Physics/right_arm_wrist_roll>,
+        </tn__omnitecbot_bF/Physics/right_arm_right_finger>,
+        </tn__omnitecbot_bF/Physics/right_arm_left_finger>,
+        </tn__omnitecbot_bF/Physics/right_arm_camera_fixed_joint>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </tn__omnitecbot_bF/Geometry/base_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_Right_Finger_Actuated>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_Left_Finger_Actuated>,
+        </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_camera_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_Right_Finger_Actuated>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_Left_Finger_Actuated>,
+        </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_camera_link>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "left_arm_shoulder_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "left_arm_upper_arm_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "left_arm_lower_arm_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "left_arm_wrist_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "left_arm_Spicilist_Gripper" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "left_arm_Right_Finger_Actuated" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+
+                                over "left_arm_Left_Finger_Actuated" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+
+                                over "left_arm_camera_link" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_arm_shoulder_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "right_arm_upper_arm_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "right_arm_lower_arm_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "right_arm_wrist_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "right_arm_Spicilist_Gripper" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "right_arm_Right_Finger_Actuated" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+
+                                over "right_arm_Left_Finger_Actuated" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+
+                                over "right_arm_camera_link" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "root_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_shoulder_pan" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_shoulder_lift" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_elbow_flex" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_wrist_flex" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_wrist_roll" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_right_finger" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_left_finger" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_shoulder_pan" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_shoulder_lift" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_elbow_flex" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_wrist_flex" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_wrist_roll" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_right_finger" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_left_finger" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_camera_fixed_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_camera_fixed_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

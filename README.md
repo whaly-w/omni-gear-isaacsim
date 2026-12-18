@@ -1,0 +1,86 @@
+# GPT-Gear-IsaacSim
+
+An Isaac Sim 6.2 environment for the dual-arm **omnitec-bot** on a table, used as a
+[GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR) benchmark (`--benchmark isaacsim-omnitec`).
+
+A model (Codex or Claude Code) controls the robot through GPT-GEAR's `sim` tools. GPT-GEAR never
+talks to Isaac Sim directly: commands, camera images, joint states and resets all go over ROS 2
+topics. The sim supplies the success verdict.
+
+| Stack red on blue, other arm as camera | Box in box, tray far away | Wrist cameras only |
+|---|---|---|
+| ![Twohand stacking, seed 5](docs/evidence/stack-twohand-seed5.gif) | ![Box in box, far tray, seed 5](docs/evidence/boxinbox-far-seed5.gif) | ![Wrist cameras only, seed 0](docs/evidence/wristcam-seed0.gif) |
+
+All three are `gpt-6.2-sol` successes. Each video shows the scene camera, then the left and right
+wrist cameras.
+
+## Results | 18 December 2026
+
+**[Read the results page, with more videos and every run](docs/results.md)**
+
+| Evaluation | Result |
+|---|---|
+| Twohand stacking, `gpt-6.2-sol`, seeds 0–19 | 15/20 after re-checking for boxes that tipped off (20/20 as first scored) |
+| Box in box, far tray, `gpt-6.2-sol` | seed 5 passed |
+| Wrist cameras only, `gpt-6.2-sol` | seed 0 passed twice |
+| Twohand stacking, Claude Code (`claude-opus-5-5`) | seed 0 passed twice |
+| Twohand stacking, `gpt-6-luna` | seed 0 failed: the model gave up |
+| Scripted runs (no model) | 18/18 across stacking and box-in-box layouts |
+
+No model results in `outputs/` yet for the plain stacking, wrist-camera and box-in-box queues, or for
+twohand seeds 20–39.
+
+## Quick start
+
+Requirements on this machine:
+
+| What | Where |
+|---|---|
+| Isaac Sim 6.2 | `~/IsaacSim-6.2/isaac-sim-standalone-6.2.0-linux-x86_64` (below: `$ISAAC_SIM_DIR`) |
+| GPT-GEAR | `/home/whaly/omnitech_ws/github_dirs/GPT-GEAR` (override with `GPT_GEAR_ROOT`) |
+| ROS 2 | Jazzy in `/opt/ros/jazzy` (the wrapper scripts source it) |
+
+Run everything from this folder. Terminal 1, the simulation (wait for `[stack_env] ready`):
+
+```bash
+export ISAAC_SIM_DIR=~/IsaacSim-6.2/isaac-sim-standalone-6.2.0-linux-x86_64
+$ISAAC_SIM_DIR/python.sh scripts/omnitec_stack_env.py --headless             # stacking tasks
+$ISAAC_SIM_DIR/python.sh scripts/omnitec_stack_env.py --headless --scene boxinbox   # box in box
+```
+
+Add `--depth` to also publish each camera's depth image on `<camera>/depth` (32FC1, metres). It is off by
+default, and GPT-GEAR does not use it. All options are in [docs/simulation.md](docs/simulation.md#options).
+
+Terminal 2, GPT-GEAR:
+
+```bash
+scripts/gptgear_codex.sh doctor                                  # checks the setup
+scripts/gptgear_codex.sh smoke outputs/isaac_smoke --seed 0      # no model: one hold step through ROS
+scripts/gptgear_codex.sh run   outputs/isaac_run_0 --seed 0      # one Codex episode
+scripts/gptgear_codex.sh queue outputs/stack_queue --run         # all seeds of a task
+```
+
+`scripts/gptgear_claude.sh` does the same with Claude Code as the model (no `smoke`).
+
+## Tasks
+
+| Task | Scene | Goal |
+|---|---|---|
+| `gptgear_stackbox` | `stack` | stack the red box on the blue box |
+| `gptgear_stackbox_twohand` | `stack` | same, using the other arm as a moving camera |
+| `gptgear_stackbox_wristcam` | `stack` | same, but the model sees only the two wrist cameras |
+| `gptgear_boxinbox` | `boxinbox` | put the red and green boxes into a tray; on a third of the seeds the tray must first be brought into reach |
+
+Layouts, seeds and success checks are in [docs/tasks.md](docs/tasks.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/simulation.md](docs/simulation.md) | Starting Isaac Sim: scenes, options, the ready line |
+| [docs/tasks.md](docs/tasks.md) | Each task, the layout families by seed, success checks |
+| [docs/running.md](docs/running.md) | Single episodes, queues, the output folder, several sims at once |
+| [docs/models.md](docs/models.md) | Choosing the model and reasoning effort, inspecting a run |
+| [docs/results.md](docs/results.md) | Every model and scripted run so far, with videos |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors and what they mean |
+| [docs/architecture.md](docs/architecture.md) | How GPT-GEAR, ROS 2 and Isaac Sim connect; topics, robot limits, repository layout, GPT-GEAR edits |

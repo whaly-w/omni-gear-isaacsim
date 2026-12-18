@@ -1,0 +1,2451 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "omnitec_arm_connector_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/omnitec_arm_connector_1_Body1>
+    )
+    {
+        over "omnitec_arm_connector_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/omnitec_arm_connector_1_Body1/VisualMaterials/mat_a0a0a0>
+            custom string urdf:name = "omnitec_arm_connector_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_a0a0a0" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_a0a0a0>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body1>
+    )
+    {
+        over "Aluminium_Profile_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Aluminium_Profile_1_Body1/VisualMaterials/mat_ff0000>
+            custom string urdf:name = "Aluminium_Profile_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_ff0000" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_ff0000>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body2" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body2>
+    )
+    {
+        over "Aluminium_Profile_1_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Aluminium_Profile_1_Body2/VisualMaterials/mat_ff0000>
+            custom string urdf:name = "Aluminium_Profile_1_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_ff0000" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_ff0000>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body3" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body3>
+    )
+    {
+        over "Aluminium_Profile_1_Body3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Aluminium_Profile_1_Body3/VisualMaterials/mat_ff0000>
+            custom string urdf:name = "Aluminium_Profile_1_Body3"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_ff0000" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_ff0000>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body4" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body4>
+    )
+    {
+        over "Aluminium_Profile_1_Body4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Aluminium_Profile_1_Body4/VisualMaterials/mat_ff0000>
+            custom string urdf:name = "Aluminium_Profile_1_Body4"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_ff0000" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_ff0000>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body5" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body5>
+    )
+    {
+        over "Aluminium_Profile_1_Body5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Aluminium_Profile_1_Body5/VisualMaterials/mat_ff0000>
+            custom string urdf:name = "Aluminium_Profile_1_Body5"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_ff0000" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_ff0000>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "omnitec_arm_connector_Mirror__1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/omnitec_arm_connector_Mirror__1_Body1>
+    )
+    {
+        over "omnitec_arm_connector_Mirror__1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/omnitec_arm_connector_Mirror__1_Body1/VisualMaterials/mat_a0a0a0>
+            custom string urdf:name = "omnitec_arm_connector_Mirror__1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_a0a0a0" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_a0a0a0>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Back_Stand_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Back_Stand_1_Body1>
+    )
+    {
+        over "Back_Stand_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Back_Stand_1_Body1/VisualMaterials/mat_a0a0a0>
+            custom string urdf:name = "Back_Stand_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_a0a0a0" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_a0a0a0>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Component2_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Component2_1_Body1>
+    )
+    {
+        over "Component2_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Component2_1_Body1/VisualMaterials/mat_a0a0a0>
+            custom string urdf:name = "Component2_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_a0a0a0" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_a0a0a0>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_ST3215_Servo_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_ST3215_Servo_1_Body1>
+    )
+    {
+        over "left_arm_ST3215_Servo_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_ST3215_Servo_1_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "left_arm_ST3215_Servo_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_ST3215_Servo_1_Body2" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_ST3215_Servo_1_Body2>
+    )
+    {
+        over "left_arm_ST3215_Servo_1_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_ST3215_Servo_1_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "left_arm_ST3215_Servo_1_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_Base_motor_holder_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_motor_holder_SO101_1_Body1>
+    )
+    {
+        over "left_arm_Base_motor_holder_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_Base_motor_holder_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "left_arm_Base_motor_holder_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_Base_motor_holder_SO101_1_Body2" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_motor_holder_SO101_1_Body2>
+    )
+    {
+        over "left_arm_Base_motor_holder_SO101_1_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_Base_motor_holder_SO101_1_Body2/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "left_arm_Base_motor_holder_SO101_1_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_WaveShare_Mounting_Plate_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_WaveShare_Mounting_Plate_SO101_1_Body1>
+    )
+    {
+        over "left_arm_WaveShare_Mounting_Plate_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_WaveShare_Mounting_Plate_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "left_arm_WaveShare_Mounting_Plate_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_Base_SO101_Original_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_SO101_Original_1_Body1>
+    )
+    {
+        over "left_arm_Base_SO101_Original_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/left_arm_Base_SO101_Original_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "left_arm_Base_SO101_Original_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_ST3215_Servo_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_ST3215_Servo_1_Body1>
+    )
+    {
+        over "right_arm_ST3215_Servo_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_ST3215_Servo_1_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "right_arm_ST3215_Servo_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_ST3215_Servo_1_Body2" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_ST3215_Servo_1_Body2>
+    )
+    {
+        over "right_arm_ST3215_Servo_1_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_ST3215_Servo_1_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "right_arm_ST3215_Servo_1_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_Base_motor_holder_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_motor_holder_SO101_1_Body1>
+    )
+    {
+        over "right_arm_Base_motor_holder_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_Base_motor_holder_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "right_arm_Base_motor_holder_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_Base_motor_holder_SO101_1_Body2" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_motor_holder_SO101_1_Body2>
+    )
+    {
+        over "right_arm_Base_motor_holder_SO101_1_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_Base_motor_holder_SO101_1_Body2/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "right_arm_Base_motor_holder_SO101_1_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_WaveShare_Mounting_Plate_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_WaveShare_Mounting_Plate_SO101_1_Body1>
+    )
+    {
+        over "right_arm_WaveShare_Mounting_Plate_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_WaveShare_Mounting_Plate_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "right_arm_WaveShare_Mounting_Plate_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_Base_SO101_Original_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_SO101_Original_1_Body1>
+    )
+    {
+        over "right_arm_Base_SO101_Original_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/right_arm_Base_SO101_Original_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "right_arm_Base_SO101_Original_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Rotation_Pitch_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Rotation_Pitch_SO101_1_Body1>
+    )
+    {
+        over "Rotation_Pitch_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Rotation_Pitch_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Rotation_Pitch_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Motor_holder_SO101_Base_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Motor_holder_SO101_Base_1_Body1>
+    )
+    {
+        over "Motor_holder_SO101_Base_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Motor_holder_SO101_Base_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Motor_holder_SO101_Base_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_2_Body1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_2_Body1>
+    )
+    {
+        over "ST3215_Servo_2_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_2_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_2_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_2_Body2" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_2_Body2>
+    )
+    {
+        over "ST3215_Servo_2_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_2_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_2_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Upper_arm_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Upper_arm_SO101_1_Body1>
+    )
+    {
+        over "Upper_arm_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Upper_arm_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Upper_arm_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_3_Body1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_3_Body1>
+    )
+    {
+        over "ST3215_Servo_3_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_3_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_3_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_3_Body2" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_3_Body2>
+    )
+    {
+        over "ST3215_Servo_3_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_3_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_3_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Under_arm_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Under_arm_SO101_1_Body1>
+    )
+    {
+        over "Under_arm_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Under_arm_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Under_arm_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_4_Body1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_4_Body1>
+    )
+    {
+        over "ST3215_Servo_4_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_4_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_4_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_4_Body2" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_4_Body2>
+    )
+    {
+        over "ST3215_Servo_4_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_4_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_4_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Motor_holder_SO101_Wrist_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Motor_holder_SO101_Wrist_1_Body1>
+    )
+    {
+        over "Motor_holder_SO101_Wrist_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Motor_holder_SO101_Wrist_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Motor_holder_SO101_Wrist_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Wrist_Roll_Pitch_SO101_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Wrist_Roll_Pitch_SO101_1_Body1>
+    )
+    {
+        over "Wrist_Roll_Pitch_SO101_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Wrist_Roll_Pitch_SO101_1_Body1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Wrist_Roll_Pitch_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_5_Body1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_5_Body1>
+    )
+    {
+        over "ST3215_Servo_5_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_5_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_5_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_5_Body2" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_5_Body2>
+    )
+    {
+        over "ST3215_Servo_5_Body2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_5_Body2/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_5_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ZK_122_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/ZK_122_1_Body1>
+    )
+    {
+        over "ZK_122_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ZK_122_1_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ZK_122_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__SGZIJI_15_1_Body1_bP" (
+        prepend references = @./geometries.usd@</Geometries/tn__SGZIJI_15_1_Body1_bP>
+    )
+    {
+        over "tn__SGZIJI_15_1_Body1_bP" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__SGZIJI_15_1_Body1_bP/VisualMaterials/mat_191919>
+            custom string urdf:name = "SG-ZIJI_15_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__XGZIJI_16_1_Body1_bP" (
+        prepend references = @./geometries.usd@</Geometries/tn__XGZIJI_16_1_Body1_bP>
+    )
+    {
+        over "tn__XGZIJI_16_1_Body1_bP" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__XGZIJI_16_1_Body1_bP/VisualMaterials/mat_191919>
+            custom string urdf:name = "XG-ZIJI_16_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__MOTOR1723_3_1_Body1_bS" (
+        prepend references = @./geometries.usd@</Geometries/tn__MOTOR1723_3_1_Body1_bS>
+    )
+    {
+        over "tn__MOTOR1723_3_1_Body1_bS" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__MOTOR1723_3_1_Body1_bS/VisualMaterials/mat_191919>
+            custom string urdf:name = "MOTOR-1723_3_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__PCBCHAZUO_92_1_Body1_nT" (
+        prepend references = @./geometries.usd@</Geometries/tn__PCBCHAZUO_92_1_Body1_nT>
+    )
+    {
+        over "tn__PCBCHAZUO_92_1_Body1_nT" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__PCBCHAZUO_92_1_Body1_nT/VisualMaterials/mat_191919>
+            custom string urdf:name = "PCB-CHAZUO_92_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "GE_27_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/GE_27_1_Body1>
+    )
+    {
+        over "GE_27_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/GE_27_1_Body1/VisualMaterials/mat_191919>
+            custom string urdf:name = "GE_27_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Metal_Servo_Horn_Drive_v2_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Metal_Servo_Horn_Drive_v2_1_Body1>
+    )
+    {
+        over "Metal_Servo_Horn_Drive_v2_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Metal_Servo_Horn_Drive_v2_1_Body1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "Metal_Servo_Horn_Drive_v2_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Metal_Servo_Horn_Driven_v2_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Metal_Servo_Horn_Driven_v2_1_Body1>
+    )
+    {
+        over "Metal_Servo_Horn_Driven_v2_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Metal_Servo_Horn_Driven_v2_1_Body1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "Metal_Servo_Horn_Driven_v2_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Base_Bottom_Actuated_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Base_Bottom_Actuated_1_Body1>
+    )
+    {
+        over "Base_Bottom_Actuated_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Base_Bottom_Actuated_1_Body1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Base_Bottom_Actuated_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Base_Top_Actuated_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Base_Top_Actuated_1_Body1>
+    )
+    {
+        over "Base_Top_Actuated_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Base_Top_Actuated_1_Body1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Base_Top_Actuated_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Actuator_Mount_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Actuator_Mount_1_Body1>
+    )
+    {
+        over "Actuator_Mount_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Actuator_Mount_1_Body1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuator_Mount_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Actuator_Case_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Actuator_Case_1_Body1>
+    )
+    {
+        over "Actuator_Case_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Actuator_Case_1_Body1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuator_Case_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Specialist_Extension_Mount_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Specialist_Extension_Mount_1_Body1>
+    )
+    {
+        over "Specialist_Extension_Mount_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Specialist_Extension_Mount_1_Body1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Specialist_Extension_Mount_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0" (
+        prepend references = @./geometries.usd@</Geometries/tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0>
+    )
+    {
+        over "tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuated_Gripper_-_Camer_Mount_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__load_cell_80x127x127_placeholder_2_Body1_fy0K" (
+        prepend references = @./geometries.usd@</Geometries/tn__load_cell_80x127x127_placeholder_2_Body1_fy0K>
+    )
+    {
+        over "tn__load_cell_80x127x127_placeholder_2_Body1_fy0K" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__load_cell_80x127x127_placeholder_2_Body1_fy0K/VisualMaterials/mat_4aa3df>
+            custom string urdf:name = "load_cell_80x12.7x12.7_placeholder_2_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_4aa3df" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_4aa3df>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Right_Finger_Actuated_1_Body3" (
+        prepend references = @./geometries.usd@</Geometries/Right_Finger_Actuated_1_Body3>
+    )
+    {
+        over "Right_Finger_Actuated_1_Body3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Right_Finger_Actuated_1_Body3/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Right_Finger_Actuated_1_Body3"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__Right_Tip__floating_on_load_cell_1_Body1_vw0" (
+        prepend references = @./geometries.usd@</Geometries/tn__Right_Tip__floating_on_load_cell_1_Body1_vw0>
+    )
+    {
+        over "tn__Right_Tip__floating_on_load_cell_1_Body1_vw0" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__Right_Tip__floating_on_load_cell_1_Body1_vw0/VisualMaterials/mat_f2c200>
+            custom string urdf:name = "Right_Tip_-_floating_on_load_cell_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f2c200" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f2c200>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_Right_Finger_Actuated_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Right_Finger_Actuated_collision>
+    )
+    {
+        over "left_arm_Right_Finger_Actuated_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "tn__load_cell_80x127x127_placeholder_3_Body1_fy0K" (
+        prepend references = @./geometries.usd@</Geometries/tn__load_cell_80x127x127_placeholder_3_Body1_fy0K>
+    )
+    {
+        over "tn__load_cell_80x127x127_placeholder_3_Body1_fy0K" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__load_cell_80x127x127_placeholder_3_Body1_fy0K/VisualMaterials/mat_4aa3df>
+            custom string urdf:name = "load_cell_80x12.7x12.7_placeholder_3_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_4aa3df" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_4aa3df>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Left_Finger_Actuated_1_Body9" (
+        prepend references = @./geometries.usd@</Geometries/Left_Finger_Actuated_1_Body9>
+    )
+    {
+        over "Left_Finger_Actuated_1_Body9" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Left_Finger_Actuated_1_Body9/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Left_Finger_Actuated_1_Body9"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1" (
+        prepend references = @./geometries.usd@</Geometries/tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1>
+    )
+    {
+        over "tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1/VisualMaterials/mat_f2c200>
+            custom string urdf:name = "Right_Tip_-_floating_on_load_cell_Mirror__1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f2c200" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f2c200>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_Left_Finger_Actuated_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Left_Finger_Actuated_collision>
+    )
+    {
+        over "left_arm_Left_Finger_Actuated_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Camera_Link_1_Body1" (
+        prepend references = @./geometries.usd@</Geometries/Camera_Link_1_Body1>
+    )
+    {
+        over "Camera_Link_1_Body1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Camera_Link_1_Body1/VisualMaterials/mat_da5959>
+            custom string urdf:name = "Camera_Link_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_da5959" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_da5959>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "left_arm_camera_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_camera_link_collision>
+    )
+    {
+        over "left_arm_camera_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_Spicilist_Gripper_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Spicilist_Gripper_collision>
+    )
+    {
+        over "left_arm_Spicilist_Gripper_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_wrist_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_wrist_link_collision>
+    )
+    {
+        over "left_arm_wrist_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_lower_arm_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_lower_arm_link_collision>
+    )
+    {
+        over "left_arm_lower_arm_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_upper_arm_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_upper_arm_link_collision>
+    )
+    {
+        over "left_arm_upper_arm_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_shoulder_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_shoulder_link_collision>
+    )
+    {
+        over "left_arm_shoulder_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Rotation_Pitch_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Rotation_Pitch_SO101_1_Body1_1>
+    )
+    {
+        over "Rotation_Pitch_SO101_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Rotation_Pitch_SO101_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Rotation_Pitch_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Motor_holder_SO101_Base_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Motor_holder_SO101_Base_1_Body1_1>
+    )
+    {
+        over "Motor_holder_SO101_Base_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Motor_holder_SO101_Base_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Motor_holder_SO101_Base_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_2_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_2_Body1_1>
+    )
+    {
+        over "ST3215_Servo_2_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_2_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_2_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_2_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_2_Body2_1>
+    )
+    {
+        over "ST3215_Servo_2_Body2_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_2_Body2_1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_2_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Upper_arm_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Upper_arm_SO101_1_Body1_1>
+    )
+    {
+        over "Upper_arm_SO101_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Upper_arm_SO101_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Upper_arm_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_3_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_3_Body1_1>
+    )
+    {
+        over "ST3215_Servo_3_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_3_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_3_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Under_arm_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Under_arm_SO101_1_Body1_1>
+    )
+    {
+        over "Under_arm_SO101_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Under_arm_SO101_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Under_arm_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_4_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_4_Body1_1>
+    )
+    {
+        over "ST3215_Servo_4_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_4_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_4_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_4_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_4_Body2_1>
+    )
+    {
+        over "ST3215_Servo_4_Body2_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_4_Body2_1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "ST3215_Servo_4_Body2"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Motor_holder_SO101_Wrist_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Motor_holder_SO101_Wrist_1_Body1_1>
+    )
+    {
+        over "Motor_holder_SO101_Wrist_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Motor_holder_SO101_Wrist_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Motor_holder_SO101_Wrist_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Wrist_Roll_Pitch_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Wrist_Roll_Pitch_SO101_1_Body1_1>
+    )
+    {
+        over "Wrist_Roll_Pitch_SO101_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Wrist_Roll_Pitch_SO101_1_Body1_1/VisualMaterials/mat_f6f6f3>
+            custom string urdf:name = "Wrist_Roll_Pitch_SO101_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f6f6f3" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f6f6f3>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ST3215_Servo_5_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/ST3215_Servo_5_Body1_1>
+    )
+    {
+        over "ST3215_Servo_5_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ST3215_Servo_5_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ST3215_Servo_5_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "ZK_122_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/ZK_122_1_Body1_1>
+    )
+    {
+        over "ZK_122_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/ZK_122_1_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "ZK_122_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__SGZIJI_15_1_Body1_bP_1" (
+        prepend references = @./geometries.usd@</Geometries/tn__SGZIJI_15_1_Body1_bP_1>
+    )
+    {
+        over "tn__SGZIJI_15_1_Body1_bP_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__SGZIJI_15_1_Body1_bP_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "SG-ZIJI_15_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__XGZIJI_16_1_Body1_bP_1" (
+        prepend references = @./geometries.usd@</Geometries/tn__XGZIJI_16_1_Body1_bP_1>
+    )
+    {
+        over "tn__XGZIJI_16_1_Body1_bP_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__XGZIJI_16_1_Body1_bP_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "XG-ZIJI_16_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "GE_27_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/GE_27_1_Body1_1>
+    )
+    {
+        over "GE_27_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/GE_27_1_Body1_1/VisualMaterials/mat_191919>
+            custom string urdf:name = "GE_27_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_191919" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_191919>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Metal_Servo_Horn_Drive_v2_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Metal_Servo_Horn_Drive_v2_1_Body1_1>
+    )
+    {
+        over "Metal_Servo_Horn_Drive_v2_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Metal_Servo_Horn_Drive_v2_1_Body1_1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "Metal_Servo_Horn_Drive_v2_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Metal_Servo_Horn_Driven_v2_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Metal_Servo_Horn_Driven_v2_1_Body1_1>
+    )
+    {
+        over "Metal_Servo_Horn_Driven_v2_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Metal_Servo_Horn_Driven_v2_1_Body1_1/VisualMaterials/mat_f5f5f6>
+            custom string urdf:name = "Metal_Servo_Horn_Driven_v2_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f5f5f6" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f5f5f6>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Base_Bottom_Actuated_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Base_Bottom_Actuated_1_Body1_1>
+    )
+    {
+        over "Base_Bottom_Actuated_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Base_Bottom_Actuated_1_Body1_1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Base_Bottom_Actuated_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Base_Top_Actuated_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Base_Top_Actuated_1_Body1_1>
+    )
+    {
+        over "Base_Top_Actuated_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Base_Top_Actuated_1_Body1_1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Base_Top_Actuated_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Actuator_Mount_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Actuator_Mount_1_Body1_1>
+    )
+    {
+        over "Actuator_Mount_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Actuator_Mount_1_Body1_1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuator_Mount_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Actuator_Case_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Actuator_Case_1_Body1_1>
+    )
+    {
+        over "Actuator_Case_1_Body1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Actuator_Case_1_Body1_1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuator_Case_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0_1" (
+        prepend references = @./geometries.usd@</Geometries/tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0_1>
+    )
+    {
+        over "tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__Actuated_Gripper__Camer_Mount_1_Body1_rs0_1/VisualMaterials/mat_c9c9c9>
+            custom string urdf:name = "Actuated_Gripper_-_Camer_Mount_1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_c9c9c9" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_c9c9c9>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "Right_Finger_Actuated_1_Body3_1" (
+        prepend references = @./geometries.usd@</Geometries/Right_Finger_Actuated_1_Body3_1>
+    )
+    {
+        over "Right_Finger_Actuated_1_Body3_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Right_Finger_Actuated_1_Body3_1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Right_Finger_Actuated_1_Body3"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_Right_Finger_Actuated_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Right_Finger_Actuated_collision>
+    )
+    {
+        over "right_arm_Right_Finger_Actuated_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Left_Finger_Actuated_1_Body9_1" (
+        prepend references = @./geometries.usd@</Geometries/Left_Finger_Actuated_1_Body9_1>
+    )
+    {
+        over "Left_Finger_Actuated_1_Body9_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/Left_Finger_Actuated_1_Body9_1/VisualMaterials/mat_3c3c3c>
+            custom string urdf:name = "Left_Finger_Actuated_1_Body9"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_3c3c3c" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_3c3c3c>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1_1" (
+        prepend references = @./geometries.usd@</Geometries/tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1_1>
+    )
+    {
+        over "tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/tn__Right_Tip__floating_on_load_cell_Mirror__1_Body1_jd1_1/VisualMaterials/mat_f2c200>
+            custom string urdf:name = "Right_Tip_-_floating_on_load_cell_Mirror__1_Body1"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "mat_f2c200" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/mat_f2c200>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "right_arm_Left_Finger_Actuated_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Left_Finger_Actuated_collision>
+    )
+    {
+        over "right_arm_Left_Finger_Actuated_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_Spicilist_Gripper_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Spicilist_Gripper_collision>
+    )
+    {
+        over "right_arm_Spicilist_Gripper_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_wrist_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_wrist_link_collision>
+    )
+    {
+        over "right_arm_wrist_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_lower_arm_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_lower_arm_link_collision>
+    )
+    {
+        over "right_arm_lower_arm_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_upper_arm_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_upper_arm_link_collision>
+    )
+    {
+        over "right_arm_upper_arm_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_shoulder_link_collision" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_shoulder_link_collision>
+    )
+    {
+        over "right_arm_shoulder_link_collision" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "omnitec_arm_connector_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/omnitec_arm_connector_1_Body1_1>
+    )
+    {
+        over "omnitec_arm_connector_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body1_1>
+    )
+    {
+        over "Aluminium_Profile_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body2_1>
+    )
+    {
+        over "Aluminium_Profile_1_Body2_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body3_1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body3_1>
+    )
+    {
+        over "Aluminium_Profile_1_Body3_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body4_1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body4_1>
+    )
+    {
+        over "Aluminium_Profile_1_Body4_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Aluminium_Profile_1_Body5_1" (
+        prepend references = @./geometries.usd@</Geometries/Aluminium_Profile_1_Body5_1>
+    )
+    {
+        over "Aluminium_Profile_1_Body5_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "omnitec_arm_connector_Mirror__1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/omnitec_arm_connector_Mirror__1_Body1_1>
+    )
+    {
+        over "omnitec_arm_connector_Mirror__1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Back_Stand_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Back_Stand_1_Body1_1>
+    )
+    {
+        over "Back_Stand_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "Component2_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/Component2_1_Body1_1>
+    )
+    {
+        over "Component2_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_ST3215_Servo_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_ST3215_Servo_1_Body1_1>
+    )
+    {
+        over "left_arm_ST3215_Servo_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_ST3215_Servo_1_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_ST3215_Servo_1_Body2_1>
+    )
+    {
+        over "left_arm_ST3215_Servo_1_Body2_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_Base_motor_holder_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_motor_holder_SO101_1_Body1_1>
+    )
+    {
+        over "left_arm_Base_motor_holder_SO101_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_Base_motor_holder_SO101_1_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_motor_holder_SO101_1_Body2_1>
+    )
+    {
+        over "left_arm_Base_motor_holder_SO101_1_Body2_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1>
+    )
+    {
+        over "left_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_arm_Base_SO101_Original_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/left_arm_Base_SO101_Original_1_Body1_1>
+    )
+    {
+        over "left_arm_Base_SO101_Original_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_ST3215_Servo_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_ST3215_Servo_1_Body1_1>
+    )
+    {
+        over "right_arm_ST3215_Servo_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_ST3215_Servo_1_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_ST3215_Servo_1_Body2_1>
+    )
+    {
+        over "right_arm_ST3215_Servo_1_Body2_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_Base_motor_holder_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_motor_holder_SO101_1_Body1_1>
+    )
+    {
+        over "right_arm_Base_motor_holder_SO101_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_Base_motor_holder_SO101_1_Body2_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_motor_holder_SO101_1_Body2_1>
+    )
+    {
+        over "right_arm_Base_motor_holder_SO101_1_Body2_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1>
+    )
+    {
+        over "right_arm_WaveShare_Mounting_Plate_SO101_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_arm_Base_SO101_Original_1_Body1_1" (
+        prepend references = @./geometries.usd@</Geometries/right_arm_Base_SO101_Original_1_Body1_1>
+    )
+    {
+        over "right_arm_Base_SO101_Original_1_Body1_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

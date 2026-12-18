@@ -1,0 +1,572 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "tn__omnitecbot_bF"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "tn__omnitecbot_bF"
+{
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "left_arm_left_finger" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </tn__omnitecbot_bF/Physics/left_arm_right_finger>
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_Left_Finger_Actuated>
+            point3f physics:localPos0 = (0.0125, -0.07586237, 0.02444585)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0.66446304, 0.24184477)
+            quatf physics:localRot1 = (0.70710677, 0, 0.66446304, 0.24184477)
+            float physics:lowerLimit = -34.999985
+            float physics:upperLimit = 10.000004
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_left_finger" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </tn__omnitecbot_bF/Physics/right_arm_right_finger>
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_Left_Finger_Actuated>
+            point3f physics:localPos0 = (0.0125, -0.07586237, 0.02444585)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0.66446304, 0.24184477)
+            quatf physics:localRot1 = (0.70710677, 0, 0.66446304, 0.24184477)
+            float physics:lowerLimit = -34.999985
+            float physics:upperLimit = 10.000004
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_shoulder_pan" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link>
+            point3f physics:localPos0 = (0.17525, -0.0197, 0.3072)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -99.999985
+            float physics:upperLimit = 99.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_shoulder_lift" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link>
+            point3f physics:localPos0 = (0.01865, -0.0306, -0.05415)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -95.000015
+            float physics:upperLimit = 95.000015
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_elbow_flex" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link>
+            point3f physics:localPos0 = (0.0004, -0.02795, -0.11256998)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -89.999985
+            float physics:upperLimit = 89.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_wrist_flex" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link>
+            point3f physics:localPos0 = (0.00035, -0.13484982, -0.0052)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -95.000015
+            float physics:upperLimit = 95.000015
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_wrist_roll" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper>
+            point3f physics:localPos0 = (-0.0186, -0.06175, -5.551115e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -69.99997
+            float physics:upperLimit = 69.99997
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "left_arm_right_finger" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_Right_Finger_Actuated>
+            point3f physics:localPos0 = (-0.0125, -0.07585553, 0.024427056)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0.66446304, 0.24184477)
+            quatf physics:localRot1 = (0.70710677, 0, 0.66446304, 0.24184477)
+            float physics:lowerLimit = -10.000004
+            float physics:upperLimit = 34.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_shoulder_pan" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link>
+            point3f physics:localPos0 = (-0.17475, -0.0197, 0.3072)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -99.999985
+            float physics:upperLimit = 99.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_shoulder_lift" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link>
+            point3f physics:localPos0 = (0.01865, -0.0306, -0.05415)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -95.000015
+            float physics:upperLimit = 95.000015
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_elbow_flex" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link>
+            point3f physics:localPos0 = (0.0004, -0.02795, -0.11256998)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -89.999985
+            float physics:upperLimit = 89.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_wrist_flex" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link>
+            point3f physics:localPos0 = (0.00035, -0.13484982, -0.0052)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -95.000015
+            float physics:upperLimit = 95.000015
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_wrist_roll" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper>
+            point3f physics:localPos0 = (-0.0186, -0.06175, -3.6082248e-16)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -69.99997
+            float physics:upperLimit = 69.99997
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsRevoluteJoint "right_arm_right_finger" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 2.94
+            float drive:angular:physics:stiffness = 0.87266463
+            uniform token drive:angular:physics:type = "force"
+            float newton:velocityLimit = 269.29016
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_Right_Finger_Actuated>
+            point3f physics:localPos0 = (-0.0125, -0.07585553, 0.024427056)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0.66446304, 0.24184477)
+            quatf physics:localRot1 = (0.70710677, 0, 0.66446304, 0.24184477)
+            float physics:lowerLimit = -10.000004
+            float physics:upperLimit = 34.999985
+            custom float urdf:limit:effort = 2.94
+        }
+
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "left_arm_camera_fixed_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/left_arm_shoulder_link/left_arm_upper_arm_link/left_arm_lower_arm_link/left_arm_wrist_link/left_arm_Spicilist_Gripper/left_arm_camera_link>
+            point3f physics:localPos0 = (5.551115e-17, -0.068125986, 0.10710018)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-6.868774e-10, 1.6582682e-9, 0.9238795, -0.38268343)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "right_arm_camera_fixed_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper>
+            custom rel physics:body1
+            append rel physics:body1 = </tn__omnitecbot_bF/Geometry/base_link/right_arm_shoulder_link/right_arm_upper_arm_link/right_arm_lower_arm_link/right_arm_wrist_link/right_arm_Spicilist_Gripper/right_arm_camera_link>
+            point3f physics:localPos0 = (-1.3877788e-16, -0.068125986, 0.10710018)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-6.868774e-10, 1.6582682e-9, 0.9238795, -0.38268343)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [0.1735673, 0.2592602, 0.1161282, -0.000005015397, -0.00001198189, 0.008279042]
+            bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (0.000027360607, 0.0038412565, 0.24377875)
+            float3 physics:diagonalInertia = (0.115650915, 0.1735673, 0.2597375)
+            float physics:mass = 5.5494366
+            quatf physics:principalAxes = (0.5142551, -0.48543015, -0.4853663, -0.5141194)
+
+            over "left_arm_shoulder_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00008827209, 0.00009203831, 0.00002219349, -7.427138e-8, 0.000005983695, -0.000001063045]
+                point3f physics:centerOfMass = (0.0024315282, -0.030847488, -0.029282438)
+                float3 physics:diagonalInertia = (0.000021640288, 0.000088800785, 0.00009206282)
+                float physics:mass = 0.1033727
+                quatf physics:principalAxes = (-0.48553288, 0.46856144, 0.5387045, 0.50448525)
+
+                over "left_arm_upper_arm_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0001583529, 0.0001619022, 0.00004978431, 0.000004285913, 0.000005561481, -0.00002598195]
+                    point3f physics:centerOfMass = (-0.016222704, -0.01052093, -0.09175134)
+                    float3 physics:diagonalInertia = (0.000043703636, 0.00015779966, 0.00016853612)
+                    float physics:mass = 0.117879
+                    quatf physics:principalAxes = (-0.34676114, 0.5933566, 0.49367225, 0.5328906)
+
+                    over "left_arm_lower_arm_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0001677549, 0.00002982039, 0.0001845316, 0.000007094966, 4.229044e-7, -0.00000859801]
+                        point3f physics:centerOfMass = (-0.016029201, -0.10120375, -0.0033312275)
+                        float3 physics:diagonalInertia = (0.000028980008, 0.00016811886, 0.00018500802)
+                        float physics:mass = 0.1133204
+                        quatf physics:principalAxes = (-0.019668352, 0.68850464, 0.72470486, 0.019425416)
+
+                        over "left_arm_wrist_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00002055222, 0.00002206281, 0.00003410314, -1.3053e-7, 4.505093e-8, 5.123086e-8]
+                            point3f physics:centerOfMass = (-0.027339235, -0.043541506, -0.00006340631)
+                            float3 physics:diagonalInertia = (0.000020540845, 0.00002207382, 0.000034103505)
+                            float physics:mass = 0.0832052
+                            quatf physics:principalAxes = (0.99907887, -0.0020373263, 0.0017307447, 0.04282861)
+
+                            over "left_arm_Spicilist_Gripper" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0001173278, 0.00008372953, 0.00009305308, -7.971684e-7, -0.000001816931, -0.000002193824]
+                                point3f physics:centerOfMass = (0.000119346434, -0.055619515, 0.010945924)
+                                float3 physics:diagonalInertia = (0.000083198414, 0.00009343704, 0.000117474956)
+                                float physics:mass = 0.1448862
+                                quatf physics:principalAxes = (0.42924637, 0.57711935, 0.4507563, 0.5286772)
+
+                                over "left_arm_Right_Finger_Actuated" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.00006221088, 0.00001307144, 0.00005633221, 3.366814e-7, -6.1834e-7, -0.00001908829]
+                                    point3f physics:centerOfMass = (-0.023746692, -0.035936233, -0.017823642)
+                                    float3 physics:diagonalInertia = (0.0000058531537, 0.00006191381, 0.00006384757)
+                                    float physics:mass = 0.0958048
+                                    quatf physics:principalAxes = (0.014611202, 0.70635176, 0.65665, 0.2639403)
+                                }
+
+                                over "left_arm_Left_Finger_Actuated" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.00006205312, 0.0000130115, 0.00005614306, -4.230366e-7, 5.902321e-7, -0.00001903393]
+                                    point3f physics:centerOfMass = (0.023770548, -0.035983752, -0.017820675)
+                                    float3 physics:diagonalInertia = (0.00000581256, 0.000061745246, 0.00006364987)
+                                    float physics:mass = 0.0956997
+                                    quatf physics:principalAxes = (-0.26787654, 0.6556707, 0.7056858, -0.01859208)
+                                }
+
+                                over "left_arm_camera_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [7.084032e-9, 8.302279e-9, 1.457402e-8, 0, 0, -3.394506e-18]
+                                    point3f physics:centerOfMass = (4.5408122e-14, 1.580473e-8, -0.0026175466)
+                                    float3 physics:diagonalInertia = (7.084032e-9, 8.302279e-9, 1.457402e-8)
+                                    float physics:mass = 0.0003069
+                                    quatf physics:principalAxes = (1, 0, 0, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_arm_shoulder_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00008827209, 0.00009203831, 0.00002219349, -7.427138e-8, 0.000005983695, -0.000001063045]
+                point3f physics:centerOfMass = (0.0024315282, -0.030847488, -0.029282438)
+                float3 physics:diagonalInertia = (0.000021640288, 0.000088800785, 0.00009206282)
+                float physics:mass = 0.1033727
+                quatf physics:principalAxes = (-0.48553288, 0.46856144, 0.5387045, 0.50448525)
+
+                over "right_arm_upper_arm_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0001583529, 0.0001619022, 0.00004978431, 0.000004285913, 0.000005561481, -0.00002598195]
+                    point3f physics:centerOfMass = (-0.016222704, -0.01052093, -0.09175134)
+                    float3 physics:diagonalInertia = (0.000043703636, 0.00015779966, 0.00016853612)
+                    float physics:mass = 0.117879
+                    quatf physics:principalAxes = (-0.34676114, 0.5933566, 0.49367225, 0.5328906)
+
+                    over "right_arm_lower_arm_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0001677549, 0.00002982039, 0.0001845316, 0.000007094966, 4.229044e-7, -0.00000859801]
+                        point3f physics:centerOfMass = (-0.016029201, -0.10120375, -0.0033312275)
+                        float3 physics:diagonalInertia = (0.000028980008, 0.00016811886, 0.00018500802)
+                        float physics:mass = 0.1133204
+                        quatf physics:principalAxes = (-0.019668352, 0.68850464, 0.72470486, 0.019425416)
+
+                        over "right_arm_wrist_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00002055222, 0.00002206281, 0.00003410314, -1.3053e-7, 4.505093e-8, 5.123086e-8]
+                            point3f physics:centerOfMass = (-0.027339235, -0.043541506, -0.00006340631)
+                            float3 physics:diagonalInertia = (0.000020540845, 0.00002207382, 0.000034103505)
+                            float physics:mass = 0.0832052
+                            quatf physics:principalAxes = (0.99907887, -0.0020373263, 0.0017307447, 0.04282861)
+
+                            over "right_arm_Spicilist_Gripper" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0001173278, 0.00008372953, 0.00009305308, -7.971684e-7, -0.000001816931, -0.000002193824]
+                                point3f physics:centerOfMass = (0.000119346434, -0.055619515, 0.010945924)
+                                float3 physics:diagonalInertia = (0.000083198414, 0.00009343704, 0.000117474956)
+                                float physics:mass = 0.1448862
+                                quatf physics:principalAxes = (0.42924637, 0.57711935, 0.4507563, 0.5286772)
+
+                                over "right_arm_Right_Finger_Actuated" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.00006221088, 0.00001307144, 0.00005633221, 3.366814e-7, -6.1834e-7, -0.00001908829]
+                                    point3f physics:centerOfMass = (-0.023746692, -0.035936233, -0.017823642)
+                                    float3 physics:diagonalInertia = (0.0000058531537, 0.00006191381, 0.00006384757)
+                                    float physics:mass = 0.0958048
+                                    quatf physics:principalAxes = (0.014611202, 0.70635176, 0.65665, 0.2639403)
+                                }
+
+                                over "right_arm_Left_Finger_Actuated" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.00006205312, 0.0000130115, 0.00005614306, -4.230366e-7, 5.902321e-7, -0.00001903393]
+                                    point3f physics:centerOfMass = (0.023770548, -0.035983752, -0.017820675)
+                                    float3 physics:diagonalInertia = (0.00000581256, 0.000061745246, 0.00006364987)
+                                    float physics:mass = 0.0956997
+                                    quatf physics:principalAxes = (-0.26787654, 0.6556707, 0.7056858, -0.01859208)
+                                }
+
+                                over "right_arm_camera_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [7.084032e-9, 8.302279e-9, 1.457402e-8, 0, 0, -3.394506e-18]
+                                    point3f physics:centerOfMass = (4.3270942e-14, 1.580473e-8, -0.0026175466)
+                                    float3 physics:diagonalInertia = (7.084032e-9, 8.302279e-9, 1.457402e-8)
+                                    float physics:mass = 0.0003069
+                                    quatf physics:principalAxes = (1, 0, 0, 0)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

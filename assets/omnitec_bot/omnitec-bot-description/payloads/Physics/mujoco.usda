@@ -1,0 +1,288 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "tn__omnitecbot_bF"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "tn__omnitecbot_bF"
+{
+    over "Physics"
+    {
+        over "left_arm_shoulder_pan" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_shoulder_lift" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_elbow_flex" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_wrist_flex" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_wrist_roll" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_right_finger" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "left_arm_left_finger" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_shoulder_pan" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_shoulder_lift" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_elbow_flex" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_wrist_flex" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_wrist_roll" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_right_finger" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        over "right_arm_left_finger" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+            prepend apiSchemas = ["MjcJointAPI"]
+        )
+        {
+        }
+
+        def MjcActuator "left_arm_shoulder_pan_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_shoulder_pan>
+        }
+
+        def MjcActuator "left_arm_shoulder_lift_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_shoulder_lift>
+        }
+
+        def MjcActuator "left_arm_elbow_flex_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_elbow_flex>
+        }
+
+        def MjcActuator "left_arm_wrist_flex_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_wrist_flex>
+        }
+
+        def MjcActuator "left_arm_wrist_roll_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_wrist_roll>
+        }
+
+        def MjcActuator "left_arm_right_finger_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_right_finger>
+        }
+
+        def MjcActuator "left_arm_left_finger_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/left_arm_left_finger>
+        }
+
+        def MjcActuator "right_arm_shoulder_pan_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_shoulder_pan>
+        }
+
+        def MjcActuator "right_arm_shoulder_lift_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_shoulder_lift>
+        }
+
+        def MjcActuator "right_arm_elbow_flex_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_elbow_flex>
+        }
+
+        def MjcActuator "right_arm_wrist_flex_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_wrist_flex>
+        }
+
+        def MjcActuator "right_arm_wrist_roll_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_wrist_roll>
+        }
+
+        def MjcActuator "right_arm_right_finger_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_right_finger>
+        }
+
+        def MjcActuator "right_arm_left_finger_actuator"
+        {
+            uniform double[] mjc:biasPrm = [0, -0.8726646304130554, -0.03490658476948738, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
+            uniform double[] mjc:gainPrm = [0.8726646304130554, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:gainType = "fixed"
+            custom rel mjc:target
+            append rel mjc:target = </tn__omnitecbot_bF/Physics/right_arm_left_finger>
+        }
+    }
+}
+

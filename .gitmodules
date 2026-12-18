@@ -1,0 +1,3 @@
+[submodule "omnitec-robot-urdf"]
+	path = omnitec-robot-urdf
+	url = https://github.com/whaly-w/omnitec-robot-urdf.git
