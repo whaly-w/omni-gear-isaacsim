@@ -101,4 +101,5 @@ Layouts, seeds and success checks are in [docs/tasks.md](docs/tasks.md).
 | [docs/models.md](docs/models.md) | Choosing the model and reasoning effort, inspecting a run |
 | [docs/results.md](docs/results.md) | Every model and scripted run so far, with videos |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors and what they mean |
+| [docs/ros-interface.md](docs/ros-interface.md) | What each MCP tool call does over ROS 2: topics, types, directions |
 | [docs/architecture.md](docs/architecture.md) | How GPT-GEAR, ROS 2 and Isaac Sim connect; topics, robot limits, repository layout, GPT-GEAR edits |

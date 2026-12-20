@@ -24,7 +24,8 @@ scene.
 
 ## ROS 2 topics
 
-All under the sim's namespace:
+All under the sim's namespace. What each MCP tool call sends and waits for is in
+[ros-interface.md](ros-interface.md).
 
 | Topic | Type | Direction |
 |---|---|---|
