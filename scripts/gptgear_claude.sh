@@ -17,7 +17,8 @@
 # Several sims: --namespace NAME (or export OMNITEC_ROS_NAMESPACE=NAME).
 # Claude options: --claude-model, --claude-effort {low,medium,high,xhigh,max}, --claude-bin PATH,
 #                 --claude-builtin-tools "Read,Bash" (default none), --claude-bare
-# Environment overrides: GPT_GEAR_ROOT, ROS_DISTRO, SIM_PYTHON, MCP_PYTHON.
+# Real robot instead of Isaac Sim: --real (or export OMNITEC_TARGET=real); see docs/hardware.md.
+# Environment overrides: GPT_GEAR_ROOT, ROS_DISTRO, SIM_PYTHON, MCP_PYTHON, OMNITEC_TARGET.
 set -euo pipefail
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -43,12 +44,14 @@ while (($#)); do
   case "$1" in
     --task) TASK="${2:?--task needs a value}"; shift 2 ;;
     --task=*) TASK="${1#*=}"; shift ;;
+    --real) export OMNITEC_TARGET=real; shift ;;
     --namespace) export OMNITEC_ROS_NAMESPACE="${2:?--namespace needs a value}"; shift 2 ;;
     --namespace=*) export OMNITEC_ROS_NAMESPACE="${1#*=}"; shift ;;
     *) ARGS+=("$1"); shift ;;
   esac
 done
 set -- "${ARGS[@]+"${ARGS[@]}"}"
+[[ "${OMNITEC_TARGET:-sim}" == real ]] && echo "[gptgear_claude] target: REAL ROBOT (operator answers on task/operator_verdict; docs/hardware.md)" >&2
 case "$cmd" in
   doctor)
     exec "${LAUNCH[@]}" doctor --task "$TASK" "${COMMON[@]}" "$@" ;;
@@ -66,5 +69,5 @@ case "$cmd" in
   summarize)
     exec "${LAUNCH[@]}" summarize "$@" ;;
   *)
-    sed -n '2,20p' "$0"; exit 2 ;;
+    sed -n '2,21p' "$0"; exit 2 ;;
 esac

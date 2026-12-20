@@ -59,6 +59,10 @@ Every topic sits under one namespace, `<ns>`, so several sims can run side by si
 Images and `camera_info` use sensor-data QoS, as does `clock`. `task/scene` is latched, so a
 client that starts after the sim still receives it. Everything else uses depth 10.
 
+On the real robot (`--real`) the same names are used, but `task/reset`, `task/reset_done`,
+`task/scene`, `task/object_poses` and `clock` are not needed. Instead, the episode setup and success use
+`task/operator_query` and `task/operator_verdict`; see [hardware.md](hardware.md).
+
 ## What happens on each tool call
 
 All of this is in [gptgear_isaacsim/native.py](../gptgear_isaacsim/native.py) and

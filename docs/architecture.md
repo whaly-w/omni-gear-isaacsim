@@ -38,6 +38,7 @@ All under the sim's namespace. What each MCP tool call sends and waits for is in
 | `task/object_poses` | `geometry_msgs/PoseArray` (scoring only, never shown to the model) | from sim |
 | `task/scene` | `std_msgs/String`, latched: `stack` or `boxinbox` | from sim |
 | `task/reset_done` | `std_msgs/Int32` (seed of the finished reset) | from sim |
+| `task/operator_query`, `task/operator_verdict` | `std_msgs/String`, real robot only ([hardware.md](hardware.md#the-operator-interface)) | to / from operator |
 
 ## Robot constraints
 

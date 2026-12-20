@@ -218,6 +218,22 @@ DEFAULT_NAMESPACE = "omnitec_bot"
 NAMESPACE_ENV = "OMNITEC_ROS_NAMESPACE"  # selects which simulation the GPT-GEAR side talks to
 
 
+# ----------------------------------------------------------------------------- target
+# OMNITEC_TARGET=real runs the GPT-GEAR side against the real robot (same ROS topics) instead of
+# Isaac Sim: no reset/scene/object_poses topics, the operator places the boxes and judges success.
+TARGET_ENV = "OMNITEC_TARGET"
+TARGETS = ("sim", "real")
+REAL_SCENES = ("stack",)  # scenes supported on the real robot so far
+
+
+def target() -> str:
+    """'sim' (default) or 'real', from $OMNITEC_TARGET."""
+    value = (os.environ.get(TARGET_ENV) or "sim").strip().lower()
+    if value not in TARGETS:
+        raise ValueError(f"${TARGET_ENV} must be one of {TARGETS}, not {value!r}")
+    return value
+
+
 def normalize_namespace(namespace: str | None = None) -> str:
     """'/name' form; None -> $OMNITEC_ROS_NAMESPACE or the default. Nested names like a/b are fine."""
     if namespace is None:
@@ -240,6 +256,9 @@ def topics(namespace: str | None = None) -> dict[str, str]:
         "reset": f"{ns}/task/reset",  # std_msgs/Int32 seed              (agent -> sim)
         "reset_done": f"{ns}/task/reset_done",  # std_msgs/Int32 seed     (sim -> agent)
         "scene": f"{ns}/task/scene",  # std_msgs/String, latched: scene the sim built (sim -> agent)
+        # Real robot only (OMNITEC_TARGET=real; see docs/hardware.md):
+        "operator_query": f"{ns}/task/operator_query",  # std_msgs/String JSON, latched (agent -> operator)
+        "operator_verdict": f"{ns}/task/operator_verdict",  # std_msgs/String answer (operator -> agent)
     }
     for name, (sub, _frame) in CAMERAS.items():
         result[name + "/image"] = f"{ns}/{sub}/image_raw"

@@ -1,10 +1,14 @@
 """ROS 2 client for the Isaac Sim omnitec-bot stacking environment.
 
 The agent side never imports Isaac Sim: it only sees the topics declared in ``layout.TOPICS``.
+With ``real=True`` the same client drives the real robot (same topic names): the sim-only topics
+(task/reset, task/scene, task/object_poses, clock) are not needed, and the operator topics
+(task/operator_query, task/operator_verdict) are used instead; see docs/hardware.md.
 rclpy spins in a background thread; public methods are safe to call from the owner thread.
 """
 from __future__ import annotations
 
+import json
 import threading
 import time
 
@@ -14,8 +18,10 @@ from . import layout as L
 
 
 class RosEnvClient:
-    def __init__(self, node_name: str = "gptgear_omnitec_client", namespace: str | None = None):
-        """namespace: the sim's ROS namespace; None -> $OMNITEC_ROS_NAMESPACE or /omnitec_bot."""
+    def __init__(self, node_name: str = "gptgear_omnitec_client", namespace: str | None = None,
+                 real: bool = False):
+        """namespace: the sim's ROS namespace; None -> $OMNITEC_ROS_NAMESPACE or /omnitec_bot.
+        real: talk to the real robot (no sim-only topics; operator topics instead)."""
         import rclpy
         from geometry_msgs.msg import PoseArray
         from rclpy.executors import SingleThreadedExecutor
@@ -25,7 +31,8 @@ class RosEnvClient:
         from rclpy.qos import DurabilityPolicy, QoSProfile
         from std_msgs.msg import Int32, String
 
-        self._JointState, self._Int32 = JointState, Int32
+        self._JointState, self._Int32, self._String = JointState, Int32, String
+        self.real = bool(real)
         if not rclpy.ok():
             rclpy.init()
         self._owns_rclpy = True
@@ -41,6 +48,8 @@ class RosEnvClient:
         self._reset_done = None
         self._sim_time = None  # latest <ns>/clock, seconds
         self._scene = None  # scene name the sim announced (latched topic)
+        self._verdicts: list[tuple[float, str]] = []  # (monotonic receive time, answer), real robot only
+        self._query_id = 0
 
         n = self.node
         n.create_subscription(JointState, T["joint_states"], self._on_joints, 10)
@@ -56,6 +65,10 @@ class RosEnvClient:
                                   lambda m, c=cam: self._on_info(c, m), qos_profile_sensor_data)
         self._cmd_pub = n.create_publisher(JointState, T["joint_command"], 10)
         self._reset_pub = n.create_publisher(Int32, T["reset"], 10)
+        if self.real:
+            latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+            self._query_pub = n.create_publisher(String, T["operator_query"], latched)
+            n.create_subscription(String, T["operator_verdict"], self._on_verdict, 10)
 
         self._executor = SingleThreadedExecutor()
         self._executor.add_node(n)
@@ -69,9 +82,25 @@ class RosEnvClient:
             self._executor.spin_once(timeout_sec=0.05)
 
     def _on_joints(self, m):
+        now = time.monotonic()
         with self._lock:
-            self._joint_state = dict(zip(m.name, zip(m.position, m.velocity or [0.0] * len(m.name))))
-            self._joint_stamp = time.monotonic()
+            old, old_stamp = self._joint_state or {}, self._joint_stamp
+            state = dict(old)  # merge: a driver may publish the joints in several messages
+            for i, (name, pos) in enumerate(zip(m.name, m.position)):
+                if len(m.velocity) == len(m.name):
+                    vel = m.velocity[i]
+                elif name in old and now - old_stamp > 1e-3:  # no velocity published: estimate it
+                    vel = (pos - old[name][0]) / (now - old_stamp)
+                else:
+                    vel = 0.0
+                state[name] = (pos, vel)
+            self._joint_state = state
+            self._joint_stamp = now
+
+    def _on_verdict(self, m):
+        with self._lock:
+            self._verdicts.append((time.monotonic(), m.data.strip().lower()))
+            del self._verdicts[:-50]
 
     def _on_scene(self, m):
         with self._lock:
@@ -103,12 +132,11 @@ class RosEnvClient:
             self._reset_done = int(m.data)
 
     def _on_image(self, cam, m):
-        if m.encoding not in ("rgb8", "rgba8", "bgr8"):
+        if m.encoding not in ("rgb8", "rgba8", "bgr8", "bgra8"):
             return
-        channels = 4 if m.encoding == "rgba8" else 3
-        img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.width, -1)[..., :channels]
-        img = img[..., :3]
-        if m.encoding == "bgr8":
+        channels = 4 if m.encoding in ("rgba8", "bgra8") else 3
+        img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step // channels, channels)[:, :m.width, :3]
+        if m.encoding in ("bgr8", "bgra8"):
             img = img[..., ::-1]
         with self._lock:
             self._images[cam] = (np.ascontiguousarray(img), time.monotonic())
@@ -144,27 +172,77 @@ class RosEnvClient:
         with self._lock:
             return dict(self._images)
 
-    def fresh_images(self, after: float, timeout: float = 30.0) -> dict[str, np.ndarray]:
-        """Wait for one image per camera received after monotonic time ``after``."""
+    def fresh_images(self, after: float, timeout: float = 30.0, cameras=None) -> dict[str, np.ndarray]:
+        """Wait for one image per camera in ``cameras`` (default: all) received after monotonic time ``after``.
+        Other cameras are included with their latest image if they have one."""
+        cameras = tuple(cameras or L.CAMERAS)
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             imgs = self.latest_images()
-            if all(c in imgs and imgs[c][1] > after for c in L.CAMERAS):
-                return {c: imgs[c][0] for c in L.CAMERAS}
+            if all(c in imgs and imgs[c][1] > after for c in cameras):
+                return {c: imgs[c][0] for c in L.CAMERAS if c in imgs}
             time.sleep(0.01)
-        raise TimeoutError("camera images not received from Isaac Sim (is scripts/omnitec_stack_env.py running?)")
+        source = "the robot's camera drivers" if self.real else "Isaac Sim (is scripts/omnitec_stack_env.py running?)"
+        raise TimeoutError(f"camera images not received from {source}")
 
     # ------------------------------------------------------------------ commands
-    def wait_ready(self, timeout: float = 60.0):
+    def wait_ready(self, timeout: float = 60.0, cameras=None):
+        """Wait for joint states and every camera in ``cameras`` (default: all); in the sim also for the
+        scene and object poses."""
+        cameras = tuple(cameras or L.CAMERAS)
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             with self._lock:
-                ok = (self._joint_state is not None and self._objects is not None and self._scene is not None
-                      and all(c in self._images for c in L.CAMERAS) and all(c in self._infos for c in L.CAMERAS))
-            if ok:
+                missing = [] if self._joint_state is not None else [self.topics["joint_states"]]
+                missing += [self.topics[c + "/image"] for c in cameras if c not in self._images]
+                missing += [self.topics[c + "/info"] for c in cameras if c not in self._infos]
+                if not self.real:
+                    missing += [] if self._objects is not None else [self.topics["object_poses"]]
+                    missing += [] if self._scene is not None else [self.topics["scene"]]
+            if not missing:
                 return
             time.sleep(0.05)
+        if self.real:
+            raise TimeoutError("real robot topics not available: " + ", ".join(missing))
         raise TimeoutError("Isaac Sim environment topics not available; start scripts/omnitec_stack_env.py --namespace " + self.namespace)
+
+    # ------------------------------------------------------------------ operator (real robot)
+    def ask_operator(self, kind: str, question: str, answers: dict[str, tuple[str, ...]], details=None,
+                     timeout: float | None = None) -> str:
+        """Publish a query on task/operator_query and wait for an accepted answer on task/operator_verdict.
+
+        answers maps each result to the words that mean it, e.g. {"yes": ("y", "yes"), "no": ("n", "no")}.
+        Only answers received after the query are used; unknown words are ignored. "abort" is always accepted.
+        """
+        accepted = {w: key for key, words in answers.items() for w in words}
+        accepted.update(abort="abort")
+        with self._lock:
+            self._query_id += 1
+            query = dict(id=self._query_id, kind=kind, question=question,
+                         answers=sorted(accepted), details=details or {}, stamp=time.time())
+            asked_at = time.monotonic()
+        self._query_pub.publish(self._String(data=json.dumps(query)))
+        print(f"[operator] waiting for an answer on {self.topics['operator_verdict']}: {question}", flush=True)
+        deadline = None if timeout is None else asked_at + timeout
+        while deadline is None or time.monotonic() < deadline:
+            with self._lock:
+                for t, word in self._verdicts:
+                    if t > asked_at and word in accepted:
+                        self._verdicts.clear()
+                        result = accepted[word]
+                        break
+                else:
+                    result = None
+            if result is not None:
+                self._query_pub.publish(self._String(data=json.dumps(dict(query, answered=result))))
+                return result
+            time.sleep(0.05)
+        raise TimeoutError(f"no operator answer to {kind!r} within {timeout:g} s")
+
+    def abort_requested(self, since: float) -> bool:
+        """True if the operator sent "abort" after monotonic time ``since`` (outside a query)."""
+        with self._lock:
+            return any(t > since and word == "abort" for t, word in self._verdicts)
 
     def reset(self, seed: int, timeout: float = 120.0, resend: float = 10.0):
         """Ask the sim for layout ``seed`` and wait for its acknowledgement.

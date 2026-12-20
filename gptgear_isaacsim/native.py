@@ -4,9 +4,14 @@ All interaction with Isaac Sim goes through ROS 2 topics (see ros_client.py / la
 joint_states + camera images in, joint position commands out. One ``execute`` call is one
 native control step: a small end-effector delta solved with IK on the URDF, published as a
 JointState command, then a settle wait and a fresh capture.
+
+With OMNITEC_TARGET=real the same adapter drives the real robot over the same topics: the operator
+places the boxes at the seed's layout and judges success over ROS (task/operator_query and
+task/operator_verdict); see docs/hardware.md.
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 
@@ -31,7 +36,17 @@ SETTLE_TIMEOUT = 1.5  # simulation seconds per native step (sim clock, not wall 
 SUCCESS_SETTLE = 1.0
 VIDEO_FPS = 10
 BIAS_LIMIT = 0.06  # rad
-# The USD camera prim sits on <arm>_camera_link, rotated 180 deg about X, 1 mm out (see omnitec_stack_env.py).
+# Real robot (wall-clock seconds). Servos are slower than the sim drives; override with
+# $OMNITEC_SETTLE_TIMEOUT. Operator answers inside a step must come before GPT-GEAR's request timeout (600 s).
+REAL_SETTLE_TIMEOUT = float(os.environ.get("OMNITEC_SETTLE_TIMEOUT") or 3.0)
+REAL_HOME_TIMEOUT = 15.0
+OPERATOR_STEP_TIMEOUT = 480.0
+YES_NO = dict(yes=("y", "yes"), no=("n", "no"))
+# <arm>_arm_camera_link (URDF) -> wrist camera pose in GPT-GEAR's GL convention. Not a correction to
+# the URDF: camera_link is ROS-optical style (lens along +Z, image right +X, image down +Y), while
+# camera_to_env_gl expects OpenGL style (lens along -Z, image up +Y). Converting between the two is a
+# 180 deg turn about X; the same holds on the real robot. The 1 mm along the lens puts the Isaac Sim
+# camera just outside the camera mesh (see omnitec_stack_env.py); it is negligible elsewhere.
 WRIST_MOUNT = np.diag([1.0, -1.0, -1.0, 1.0])
 WRIST_MOUNT[2, 3] = 0.001
 
@@ -62,6 +77,10 @@ class IsaacOmnitecNative:
         self.args = args
         self.identity = dict(task=args.task, seed=args.seed)
         self.ros_namespace = L.normalize_namespace()  # from $OMNITEC_ROS_NAMESPACE
+        self.real = L.target() == "real"  # from $OMNITEC_TARGET
+        self.operator = []  # real robot: every operator query and its answer
+        self.aborted = self._final_asked = False
+        self._abort_since = time.monotonic()
         self.action_count = self.initialization_steps = 0
         self.success = self.terminal = self.uncertain = self.closed = False
         self.grippers = dict(left="open", right="open")
@@ -74,16 +93,25 @@ class IsaacOmnitecNative:
             if args.task not in L.TASKS:
                 raise ValueError(f"unknown task {args.task}; expected one of {sorted(L.TASKS)}")
             self.scene = L.TASK_SCENE[args.task]
+            if self.real and self.scene not in L.REAL_SCENES:
+                raise ValueError(f"task {args.task} is not supported on the real robot yet "
+                                 f"(scenes: {', '.join(L.REAL_SCENES)})")
             self.kin = OmnitecKinematics(L.URDF_PATH)
             self.layout = L.sample_layout(args.seed, self.scene)
-            self.client = RosEnvClient(f"gptgear_{BENCHMARK.replace('-', '_')}", self.ros_namespace)
-            self.client.wait_ready(timeout=60.0)
-            if self.client.scene != self.scene:
-                raise ValueError(
-                    f"task {args.task} needs Isaac Sim scene '{self.scene}', but the sim on {self.ros_namespace} "
-                    f"runs '{self.client.scene}'. Start it with: scripts/omnitec_stack_env.py --scene {self.scene}")
-            self.client.reset(args.seed)
-            time.sleep(0.5)
+            self.client = RosEnvClient(f"gptgear_{BENCHMARK.replace('-', '_')}", self.ros_namespace, real=self.real)
+            # Real robot: only the model's cameras must exist; the others (e.g. a scene camera not yet
+            # installed) are recorded in the video when present and shown as grey otherwise.
+            self.required_cameras = tuple(self.control_profile["cameras"]) if self.real else CAMERAS
+            self.client.wait_ready(timeout=60.0, cameras=self.required_cameras)
+            if self.real:
+                self._real_reset()
+            else:
+                if self.client.scene != self.scene:
+                    raise ValueError(
+                        f"task {args.task} needs Isaac Sim scene '{self.scene}', but the sim on {self.ros_namespace} "
+                        f"runs '{self.client.scene}'. Start it with: scripts/omnitec_stack_env.py --scene {self.scene}")
+                self.client.reset(args.seed)
+                time.sleep(0.5)
             self.instruction = L.instruction(args.task, self.layout["arm"])
             self.success = self._official_success()
             if self.success:
@@ -102,9 +130,39 @@ class IsaacOmnitecNative:
         if threading.get_ident() != self.owner:
             raise RuntimeError("IsaacOmnitecNative must run on its owner thread")
 
+    def _real_reset(self):
+        """Real robot: both arms home with open grippers, then the operator places the boxes at this
+        seed's layout and answers "ready" (or "abort")."""
+        home = L.home_positions()
+        self.client.command(home)
+        self.client.wait_settled(home, timeout=REAL_HOME_TIMEOUT)
+        fmt = lambda p: f"x={p[0]:+.3f} y={p[1]:+.3f}"  # noqa: E731
+        boxes = {k: [round(float(v), 4) for v in self.layout[k][:3]] for k in L.SCENES[self.scene]}
+        question = (f"seed {self.args.seed}: place the boxes (base_link, box centres, metres): "
+                    + "; ".join(f"{k} {fmt(p)}" for k, p in boxes.items())
+                    + f". Working arm: {self.layout['arm']}. Answer 'ready' when placed.")
+        answer = self._ask("setup", question, dict(ready=("ready", "y", "yes")),
+                           dict(seed=self.args.seed, task=self.args.task, arm=self.layout["arm"],
+                                placement=self.layout.get("placement"), boxes_base_m=boxes))
+        if answer != "ready":
+            raise RuntimeError("operator aborted the episode setup")
+        self._abort_since = time.monotonic()
+
+    def _ask(self, kind, question, answers, details=None, timeout=None):
+        details = dict(details or {}, step=self.action_count)
+        answer = self.client.ask_operator(kind, question, answers, details, timeout)
+        self.operator.append(dict(kind=kind, step=self.action_count, question=question, answer=answer,
+                                  time=time.time()))
+        if answer == "abort":
+            self.aborted = True
+        return answer
+
     def _official_success(self):
         """stack: red resting on blue, the working gripper open.
-        boxinbox: red and green inside the upright tray, both grippers open (nothing still held)."""
+        boxinbox: red and green inside the upright tray, both grippers open (nothing still held).
+        Real robot: the operator's latched verdict."""
+        if self.real:
+            return self.success
         poses = self.client.object_poses()
         if poses is None:
             raise RuntimeError("object poses unavailable")
@@ -127,14 +185,17 @@ class IsaacOmnitecNative:
 
     def _capture(self, after):
         self.joints = self.client.joint_positions()
-        images = self.client.fresh_images(after)
+        images = self.client.fresh_images(after, cameras=self.required_cameras)
         size = self.args.image_size
         views, metadata = {}, {}
         for camera in CAMERAS:
+            if camera not in images:  # optional camera not published (real robot only)
+                views[camera] = dict(rgb=np.full((size, size, 3), 96, np.uint8))
+                continue
             rgb = images[camera]
             if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
                 raise ValueError("invalid Isaac Sim RGB observation")
-            if self._camera_metadata is None:
+            if self._camera_metadata is None or camera not in self._camera_metadata:
                 info = self.client.camera_info(camera)
                 if info is None:
                     raise ValueError(f"camera_info missing for {camera}")
@@ -215,6 +276,10 @@ class IsaacOmnitecNative:
         self._owner()
         if self.terminal or self.action_count >= self.args.max_native_steps:
             raise ValueError("Isaac Sim episode terminal")
+        if self.real and self.client.abort_requested(self._abort_since):  # abort sent between steps: do not move
+            self.aborted = self.terminal = True
+            self.operator.append(dict(kind="abort", step=self.action_count, answer="abort", time=time.time()))
+            return dict(success=False, failed_arm=None, error="operator_abort")
         if not isinstance(commands, list) or not 1 <= len(commands) <= 2:
             raise ValueError("expected one or two native arm commands")
         controls = {}
@@ -232,6 +297,7 @@ class IsaacOmnitecNative:
 
         state = self.robot_state()
         targets, failed, grippers = {}, [], dict(self.grippers)
+        was_closed = self.grippers[self.layout["arm"]] == "close"
         self._ik_targets = {}  # only arms commanded in this step update their correction
         for arm, control in controls.items():
             moving = bool(np.any(control["dpos"]) or np.any(np.asarray(control["dquat"][1:])))
@@ -253,9 +319,13 @@ class IsaacOmnitecNative:
             self.grippers = grippers
             start = time.monotonic()
             self.client.command(targets)
-            self.client.wait_settled(targets, timeout=SETTLE_TIMEOUT)
+            self.client.wait_settled(targets, timeout=REAL_SETTLE_TIMEOUT if self.real else SETTLE_TIMEOUT)
             self.action_count += 1
-            if self._official_success():
+            released = was_closed and self.grippers[self.layout["arm"]] == "open"
+            if self.real:
+                if released:  # let the box come to rest before the operator judges it
+                    self._wait_sim(SUCCESS_SETTLE)
+            elif self._official_success():
                 # A just-released box can still tip off; judge (and capture) only once it has come to
                 # rest, so a box that falls after release is not latched as success.
                 self._wait_sim(SUCCESS_SETTLE)
@@ -263,8 +333,18 @@ class IsaacOmnitecNative:
             for arm, q in self._ik_targets.items():
                 err = q - self._arm_q(arm, self.joints)
                 self.bias[arm] = np.clip(self.bias[arm] + 0.8 * err, -BIAS_LIMIT, BIAS_LIMIT)
-            self.success = self._official_success()
-            self.terminal = self.success or self.action_count >= self.args.max_native_steps
+            if self.real:
+                if self.client.abort_requested(self._abort_since):
+                    self.aborted = True
+                    self.operator.append(dict(kind="abort", step=self.action_count, answer="abort", time=time.time()))
+                elif released:
+                    answer = self._ask("release", f"{self.layout['arm']} gripper released after step "
+                                       f"{self.action_count}: is the red box resting on the blue box? (y/n/abort)",
+                                       YES_NO, timeout=OPERATOR_STEP_TIMEOUT)
+                    self.success = answer == "yes"
+            else:
+                self.success = self._official_success()
+            self.terminal = self.success or self.aborted or self.action_count >= self.args.max_native_steps
             if self.video is not None:
                 self.video.append([self.views[c]["rgb"] for c in CAMERAS])
         except BaseException:
@@ -278,17 +358,34 @@ class IsaacOmnitecNative:
 
     def control_metadata(self):
         return dict(budget_unit=BUDGET_UNIT, step_limit=self.args.max_native_steps, initialization_steps=0,
-                    physics_steps_are_separate=True, expert_screening=False, transport="ros2",
+                    target="real" if self.real else "sim", physics_steps_are_separate=not self.real, expert_screening=False, transport="ros2",
                     ros_namespace=self.client.namespace, joint_command_topic=self.client.topics["joint_command"])
 
     def finalize(self):
         self._owner()
+        if self.real and not (self.success or self.aborted or self.uncertain or self._final_asked):
+            self._final_asked = True  # finalize can run twice (model finish, then session end)
+            answer = self._ask("final", f"episode over after {self.action_count} steps: is the red box resting on "
+                               f"the blue box, with the {self.layout['arm']} gripper open? (y/n)",
+                               YES_NO, timeout=OPERATOR_STEP_TIMEOUT)
+            self.success = answer == "yes"
         self.terminal = True
         return dict(video=self.video.finish() if self.video is not None else dict(enabled=False, complete=False))
 
     def result(self, unused=None):
         self._owner()
         from execution.native_result import result
+        if self.real:
+            official = dict(check_success=self.success, current_check_success=self.success,
+                            success_source="operator verdict over ROS (task/operator_verdict): 'y' after a release of "
+                                           "the working gripper, or at the end of the episode",
+                            target="real", operator=self.operator, operator_aborted=self.aborted,
+                            active_arm=self.layout["arm"], scene=self.scene, expert_screening=False,
+                            box_placement=self.layout.get("placement"),
+                            requested_boxes_base={k: list(map(float, self.layout[k][:3])) for k in L.SCENES[self.scene]})
+            value = result(self, official)
+            value.update(expert_screening=False, budget_unit=BUDGET_UNIT)
+            return value
         poses = self.client.object_poses()
         current = bool(poses is not None and L.task_success(self.scene, poses))
         source = {

@@ -50,7 +50,7 @@ class Backend:
             raise ValueError(f"--env-root must be the GPT-Gear-IsaacSim workspace: {WORKSPACE}")
         ns = os.environ.get("OMNITEC_ROS_NAMESPACE") or "omnitec_bot"
         host = dict(root=str(root), source_sha256={}, transport="ros2", ros_distro=ROS_DISTRO,
-                    ros_namespace="/" + ns.strip("/"))
+                    ros_namespace="/" + ns.strip("/"), target=os.environ.get("OMNITEC_TARGET") or "sim")
         for name in required:
             path = root / name
             if not path.is_file():

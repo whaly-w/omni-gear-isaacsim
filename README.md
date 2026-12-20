@@ -78,7 +78,21 @@ scripts/gptgear_codex.sh run   outputs/isaac_run_0 --seed 0      # one Codex epi
 scripts/gptgear_codex.sh queue outputs/stack_queue --run         # all seeds of a task
 ```
 
-`scripts/gptgear_claude.sh` does the same with Claude Code as the model (no `smoke`).
+These use the default task, `gptgear_stackbox`. Add `--task NAME` anywhere after the command to pick
+another one from [Tasks](#tasks); `queue` then uses that task's queue config. The sim in Terminal 1 must be
+running the matching scene (`--scene boxinbox` for `gptgear_boxinbox`, the default scene for the others).
+
+```bash
+scripts/gptgear_codex.sh run   outputs/twohand_run_0 --task gptgear_stackbox_twohand --seed 0
+scripts/gptgear_codex.sh run   outputs/wristcam_run_0 --task gptgear_stackbox_wristcam --seed 0
+scripts/gptgear_codex.sh queue outputs/boxinbox_queue --task gptgear_boxinbox --run   # needs --scene boxinbox
+```
+
+`scripts/gptgear_claude.sh` does the same with Claude Code as the model (no `smoke`), for example:
+
+```bash
+scripts/gptgear_claude.sh run outputs/claude_twohand_0 --task gptgear_stackbox_twohand --seed 0
+```
 
 ## Tasks
 
@@ -101,5 +115,7 @@ Layouts, seeds and success checks are in [docs/tasks.md](docs/tasks.md).
 | [docs/models.md](docs/models.md) | Choosing the model and reasoning effort, inspecting a run |
 | [docs/results.md](docs/results.md) | Every model and scripted run so far, with videos |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors and what they mean |
+| [docs/hardware.md](docs/hardware.md) | Running on the real robot (`--real`): what the robot must publish, the operator query/verdict topics, camera calibration status |
+| [docs/camera-calibration.md](docs/camera-calibration.md) | Camera calibration guideline: lens (`camera_info`) and ArUco hand-eye calibration for the USB cameras, step by step |
 | [docs/ros-interface.md](docs/ros-interface.md) | What each MCP tool call does over ROS 2: topics, types, directions |
 | [docs/architecture.md](docs/architecture.md) | How GPT-GEAR, ROS 2 and Isaac Sim connect; topics, robot limits, repository layout, GPT-GEAR edits |

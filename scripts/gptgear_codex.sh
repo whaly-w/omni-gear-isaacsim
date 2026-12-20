@@ -18,7 +18,8 @@
 # Several sims at once: start each with --namespace NAME and add the same --namespace NAME here
 # (or export OMNITEC_ROS_NAMESPACE=NAME). Default namespace: omnitec_bot.
 #
-# Environment overrides: GPT_GEAR_ROOT, ROS_DISTRO, SIM_PYTHON, OMNITEC_ROS_NAMESPACE.
+# Real robot instead of Isaac Sim: --real (or export OMNITEC_TARGET=real); see docs/hardware.md.
+# Environment overrides: GPT_GEAR_ROOT, ROS_DISTRO, SIM_PYTHON, OMNITEC_ROS_NAMESPACE, OMNITEC_TARGET.
 set -euo pipefail
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -40,6 +41,7 @@ cmd="${1:-}"; shift || true
 ARGS=()
 while (($#)); do
   case "$1" in
+    --real) export OMNITEC_TARGET=real; shift ;;
     --namespace) export OMNITEC_ROS_NAMESPACE="${2:?--namespace needs a value}"; shift 2 ;;
     --namespace=*) export OMNITEC_ROS_NAMESPACE="${1#*=}"; shift ;;
     --task) TASK="${2:?--task needs a value}"; shift 2 ;;
@@ -48,6 +50,7 @@ while (($#)); do
   esac
 done
 set -- "${ARGS[@]+"${ARGS[@]}"}"
+[[ "${OMNITEC_TARGET:-sim}" == real ]] && echo "[gptgear_codex] target: REAL ROBOT (operator answers on task/operator_verdict; docs/hardware.md)" >&2
 [[ -n "${OMNITEC_ROS_NAMESPACE:-}" ]] && echo "[gptgear_codex] ROS namespace: /${OMNITEC_ROS_NAMESPACE#/}" >&2
 case "$cmd" in
   doctor)
@@ -69,5 +72,5 @@ case "$cmd" in
     out="$(realpath -m "${1:?output directory required}")"; shift
     exec "$SIM_PYTHON" -u -m gptgear_isaacsim.simulator "$TASK" "$out" --smoke "${COMMON[@]}" "$@" ;;
   *)
-    sed -n '2,21p' "$0"; exit 2 ;;
+    sed -n '2,22p' "$0"; exit 2 ;;
 esac
