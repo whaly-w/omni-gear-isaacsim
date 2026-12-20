@@ -212,6 +212,16 @@ CAMERAS = {
     "left_wrist_camera": ("left_arm", "left_arm_camera_link"),
     "right_wrist_camera": ("right_arm", "right_arm_camera_link"),
 }
+# Real robot only: cameras read rectified. Their 175 deg wide-angle (fisheye) lenses can't be described by
+# the pinhole K that GPT-GEAR uses, so image_proc's rectify node turns <sub>/image_raw + camera_info
+# into <sub>/image_rect, whose intrinsics are camera_info.p (first 3x3), not k.
+# See docs/camera-calibration.md#fisheye-lenses. The sim's cameras are pinhole and always use image_raw + k.
+REAL_RECTIFIED_CAMERAS = ("left_wrist_camera", "right_wrist_camera")
+
+
+def rectified(camera: str, real: bool) -> bool:
+    """True if the adapter reads this camera's image_rect and camera_info.p instead of image_raw and k."""
+    return real and camera in REAL_RECTIFIED_CAMERAS
 
 # ----------------------------------------------------------------------------- ROS 2 topics
 DEFAULT_NAMESPACE = "omnitec_bot"
@@ -245,8 +255,8 @@ def normalize_namespace(namespace: str | None = None) -> str:
     return "/" + namespace
 
 
-def topics(namespace: str | None = None) -> dict[str, str]:
-    """All topic names of one simulation instance."""
+def topics(namespace: str | None = None, real: bool = False) -> dict[str, str]:
+    """All topic names of one simulation instance (real=True: of the real robot, see rectified())."""
     ns = normalize_namespace(namespace)
     result = {
         "clock": f"{ns}/clock",  # rosgraph_msgs/Clock sim time       (sim -> agent)
@@ -261,7 +271,7 @@ def topics(namespace: str | None = None) -> dict[str, str]:
         "operator_verdict": f"{ns}/task/operator_verdict",  # std_msgs/String answer (operator -> agent)
     }
     for name, (sub, _frame) in CAMERAS.items():
-        result[name + "/image"] = f"{ns}/{sub}/image_raw"
+        result[name + "/image"] = f"{ns}/{sub}/{'image_rect' if rectified(name, real) else 'image_raw'}"
         result[name + "/info"] = f"{ns}/{sub}/camera_info"
     return result
 

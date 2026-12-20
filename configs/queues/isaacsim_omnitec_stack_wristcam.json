@@ -4,7 +4,7 @@
   "environments": {
     "isaac": {
       "benchmark": "isaacsim-omnitec",
-      "env_root": "/home/whaly/omnitech_ws/GPT-Gear-IsaacSim",
+      "env_root": "/home/whaly/omnitec_ws/omni-gear-isaacsim",
       "sim_python": "/usr/bin/python3"
     }
   },

@@ -22,7 +22,7 @@
 set -euo pipefail
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-/home/whaly/omnitech_ws/github_dirs/GPT-GEAR}"
+GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-/home/whaly/omnitec_ws/githubs/GPT-GEAR}"
 ROS_DISTRO="${ROS_DISTRO:-jazzy}"
 SIM_PYTHON="${SIM_PYTHON:-/usr/bin/python3}"   # system python: has rclpy, numpy, scipy, PIL
 MCP_PYTHON="${MCP_PYTHON:-$GPT_GEAR_ROOT/.venvs/codex-mcp/bin/python}"   # has gpt-gear + mcp==1.29.1

@@ -8,8 +8,8 @@ topic names as the sim, so the model, prompts, IK and recording are unchanged. O
 - **Reset:** both arms go home, and an operator places the boxes where the seed's layout says.
 - **Success:** no ground-truth poses exist, so the operator judges success over ROS (see
   [The operator interface](#the-operator-interface)).
-- **Cameras:** only the model's cameras must be running. Any other camera is recorded when present and
-  shown as a grey panel otherwise.
+- **Cameras:** only the model's cameras must be running and calibrated. Any other camera is recorded in
+  the video when present (even uncalibrated: then it is video only) and shown as a grey panel otherwise.
 
 > **Status (2026-12-20):** tested against a fake robot node only (joint states and wrist cameras,
 > no sim topics). It has not run on the real hardware yet.
@@ -18,6 +18,42 @@ Supported tasks: the stacking tasks (`gptgear_stackbox`, `gptgear_stackbox_twoha
 `gptgear_stackbox_wristcam`). **Start with `gptgear_stackbox_wristcam`**: the model sees only the wrist
 cameras, so the scene camera's pose doesn't matter yet. `gptgear_boxinbox` is not supported on the real
 robot.
+
+## Checking the setup
+
+Run these two checks before the first episode, in this order. Neither one uses the model: only a real
+`run` tests the model driving the robot, so keep the step limit low for the first runs.
+
+1. **`doctor`: the setup on both sides, offline.** It checks the GPT-GEAR side (the task, the MCP
+   setup, `codex` on `PATH`) and the adapter's side (the environment files and URDF, ROS 2, and that the
+   Python that talks to the robot can import its modules). It never touches a ROS topic, so it passes
+   even with the robot switched off. With `--real` it records `target: real`.
+
+   ```bash
+   scripts/gptgear_codex.sh doctor --real --task gptgear_stackbox_wristcam
+   ```
+
+2. **`smoke`: the live connection to the robot.** It starts the episode as `run` would, but without
+   the model or Codex. It runs the adapter directly and checks:
+   - the robot's `joint_states`, and the task's cameras with a real calibration in `camera_info`,
+     within 60 s;
+   - the home move and the setup query: **the robot moves**, and the operator must answer `ready`, so
+     an operator must be running (step 2 of [Running an episode](#running-an-episode)). It can start
+     before or after: the query is latched;
+   - one hold step: command, settle, capture;
+   - the final query at the end, which needs an answer too (`y` or `n`, either is fine: a smoke run is
+     never a success-rate sample) within 480 s, or `smoke` fails.
+
+   It writes `smoke.json` and a video into the output directory. Use the video for the image
+   orientation check in [Before the first real run](#before-the-first-real-run).
+
+   ```bash
+   scripts/gptgear_codex.sh smoke outputs/real_smoke --real --task gptgear_stackbox_wristcam --seed 0
+   ```
+
+Both need `GPT_GEAR_ROOT` to point to a GPT-GEAR checkout with the `isaacsim-omnitec` benchmark
+registered (see [Changes inside GPT-GEAR](architecture.md#changes-inside-gpt-gear)). `smoke` exists
+only on `scripts/gptgear_codex.sh`.
 
 ## Running an episode
 
@@ -70,17 +106,20 @@ All topics are under the namespace (`--namespace NAME`, default `/omnitec_bot`).
 |---|---|---|---|
 | `joint_states` | `sensor_msgs/JointState` | robot → agent | The URDF's joint names, e.g. `left_arm_shoulder_pan`, `left_arm_left_finger`. Velocity is optional: if it's empty, it is estimated from successive positions. A driver may split the joints over several messages. |
 | `joint_command` | `sensor_msgs/JointState` | agent → robot | Position targets by joint name, about one message per step. The driver must enforce joint position and speed limits; the agent sends single targets with no trajectory or speed limit. |
-| `left_arm/image_raw`, `right_arm/image_raw` | `sensor_msgs/Image` | robot → agent | `rgb8`, `bgr8`, `rgba8` or `bgra8`. Square images are best (see below). |
-| `left_arm/camera_info`, `right_arm/camera_info` | `sensor_msgs/CameraInfo` | robot → agent | Only `k`, `width` and `height` are used, so `k` must be a real calibration. |
-| `scene_camera/image_raw`, `scene_camera/camera_info` | as above | robot → agent | Needed only for `gptgear_stackbox` and `gptgear_stackbox_twohand`; otherwise optional (video only). |
+| `left_arm/image_rect`, `right_arm/image_rect` | `sensor_msgs/Image` | robot → agent | The wrist cameras' **rectified** images, from `image_proc`'s rectify node running on `image_raw` and `camera_info` (the wrist lenses are 175° wide-angle; see [camera calibration](camera-calibration.md#fisheye-lenses)). `rgb8`, `bgr8`, `rgba8` or `bgra8`; other encodings are ignored. The robot's camera launch (`omniteclab_bringup omnitec_bot_cameras.launch.py`) provides both: 1280×720 `rgb8` images and a rectify node per wrist camera. |
+| `left_arm/camera_info`, `right_arm/camera_info` | `sensor_msgs/CameraInfo` | robot → agent | Only `p` (its 3×3 part, which matches `image_rect`), `width` and `height` are used, so this must be a real calibration. All zeros stops the adapter with an error. |
+| `scene_camera/image_raw`, `scene_camera/camera_info` | as above | robot → agent | Not rectified: the image is used as it is, with `k`. Needed, and calibrated, only for `gptgear_stackbox` and `gptgear_stackbox_twohand`; otherwise optional (video only, and a missing calibration is only logged). |
 | `task/operator_query`, `task/operator_verdict` | `std_msgs/String` | both | See [The operator interface](#the-operator-interface). |
 
 Not needed on the robot: `task/reset`, `task/reset_done`, `task/scene`, `task/object_poses` and `clock`.
 Without `clock`, all waits use wall time.
 
-Images are resized to the model's image size, 512 × 512, and `k` is scaled with them, so a non-square
-image (e.g. 640 × 480) still projects correctly. The model does see it stretched, though, so cropping
-to square in the driver is better.
+Which cameras are read rectified is set by `layout.REAL_RECTIFIED_CAMERAS` (the two wrist cameras). The
+sim is unchanged: there every camera uses `image_raw` and `k`.
+
+Images are resized to the model's image size, 512 × 512, and `k` (or `p`) is scaled with them, so a non-square
+image (the wrist cameras run at 1280 × 720) still projects correctly. The model does see it squeezed
+sideways, though (1.78× for 16:9), so cropping to square in the driver would be better.
 
 ## The operator interface
 
@@ -165,7 +204,8 @@ ros2 topic pub --once /omnitec_bot/task/operator_verdict std_msgs/String "{data:
   adapter assumes the sim's pose: eye at `(0, -0.80, 0.38)` in `base_link`, looking at
   `(0, -0.30, 0)` (`layout.SCENE_CAMERA_EYE` and `SCENE_CAMERA_TARGET`). Install it at exactly that
   pose, or change those two constants. Until then, use `gptgear_stackbox_wristcam`. The video shows a
-  grey panel in place of the scene camera.
+  grey panel in place of the scene camera, or its image if it is running (it needn't be calibrated for
+  this task).
 - **Next step: hand-eye calibration** with `easy_handeye2` and an ArUco marker:
   - eye-in-hand for each wrist camera, giving `camera_link → optical frame` to replace `WRIST_MOUNT`;
   - eye-on-base for the scene camera, giving `base_link → optical frame` to replace the sim pose.
@@ -186,4 +226,5 @@ ros2 topic pub --once /omnitec_bot/task/operator_verdict std_msgs/String "{data:
 - **Steady-state correction:** the adapter adds a small per-joint correction, at most 0.06 rad
   (`BIAS_LIMIT`), learned from the gap between commanded and measured joints. That was for gravity
   sag in the sim. Watch it on the real servos; if they creep, set `BIAS_LIMIT = 0`.
+- **Checks:** run `doctor` and `smoke` first (see [Checking the setup](#checking-the-setup)).
 - **First runs:** use a low `--max-native-steps` and keep the e-stop in reach.

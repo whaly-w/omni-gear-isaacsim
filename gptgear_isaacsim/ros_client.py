@@ -34,10 +34,13 @@ class RosEnvClient:
         self._JointState, self._Int32, self._String = JointState, Int32, String
         self.real = bool(real)
         if not rclpy.ok():
-            rclpy.init()
+            # No rclpy signal handlers: on SIGINT/SIGTERM they would shut the context down before
+            # the GPT-GEAR runner (which owns those signals) can finalize and ask the operator.
+            from rclpy.signals import SignalHandlerOptions
+            rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
         self._owns_rclpy = True
         self.namespace = L.normalize_namespace(namespace)
-        self.topics = T = L.topics(self.namespace)
+        self.topics = T = L.topics(self.namespace, real=self.real)
         self.node = rclpy.create_node(node_name, namespace=self.namespace)
         self._lock = threading.Lock()
         self._joint_state = None
@@ -49,6 +52,7 @@ class RosEnvClient:
         self._sim_time = None  # latest <ns>/clock, seconds
         self._scene = None  # scene name the sim announced (latched topic)
         self._verdicts: list[tuple[float, str]] = []  # (monotonic receive time, answer), real robot only
+        self._skipped_encodings: dict[str, str] = {}  # camera -> unsupported image encoding received
         self._query_id = 0
 
         n = self.node
@@ -133,6 +137,8 @@ class RosEnvClient:
 
     def _on_image(self, cam, m):
         if m.encoding not in ("rgb8", "rgba8", "bgr8", "bgra8"):
+            with self._lock:
+                self._skipped_encodings[cam] = m.encoding
             return
         channels = 4 if m.encoding in ("rgba8", "bgra8") else 3
         img = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step // channels, channels)[:, :m.width, :3]
@@ -142,8 +148,14 @@ class RosEnvClient:
             self._images[cam] = (np.ascontiguousarray(img), time.monotonic())
 
     def _on_info(self, cam, m):
+        # A rectified image (image_rect) has no distortion and goes with the projection matrix p;
+        # the raw image goes with k.
+        if L.rectified(cam, self.real):
+            k = np.array(m.p, float).reshape(3, 4)[:, :3]
+        else:
+            k = np.array(m.k, float).reshape(3, 3)
         with self._lock:
-            self._infos[cam] = (np.array(m.k, float).reshape(3, 3), (m.height, m.width))
+            self._infos[cam] = (k, (m.height, m.width))
 
     # ------------------------------------------------------------------ queries
     def joint_positions(self) -> dict[str, float]:
@@ -165,6 +177,8 @@ class RosEnvClient:
             return {name: pose.copy() for name, pose in zip(names, self._objects)}
 
     def camera_info(self, cam: str):
+        """(3x3 intrinsics, (height, width)) matching this camera's image topic, or None before the first
+        camera_info: p's 3x3 part for a rectified camera, else k."""
         with self._lock:
             return self._infos.get(cam)
 
@@ -183,7 +197,17 @@ class RosEnvClient:
                 return {c: imgs[c][0] for c in L.CAMERAS if c in imgs}
             time.sleep(0.01)
         source = "the robot's camera drivers" if self.real else "Isaac Sim (is scripts/omnitec_stack_env.py running?)"
-        raise TimeoutError(f"camera images not received from {source}")
+        raise TimeoutError(f"camera images not received from {source}{self._encoding_hint()}")
+
+    def _encoding_hint(self) -> str:
+        """Why images may be missing: cameras that only sent encodings the client ignores."""
+        with self._lock:
+            skipped = {c: e for c, e in self._skipped_encodings.items() if c not in self._images}
+        if not skipped:
+            return ""
+        return ("; ignored images with unsupported encoding (" +
+                ", ".join(f"{c}: {e}" for c, e in skipped.items()) +
+                "); publish rgb8, bgr8, rgba8 or bgra8, e.g. usb_cam pixel_format:=mjpeg2rgb")
 
     # ------------------------------------------------------------------ commands
     def wait_ready(self, timeout: float = 60.0, cameras=None):
@@ -203,7 +227,7 @@ class RosEnvClient:
                 return
             time.sleep(0.05)
         if self.real:
-            raise TimeoutError("real robot topics not available: " + ", ".join(missing))
+            raise TimeoutError("real robot topics not available: " + ", ".join(missing) + self._encoding_hint())
         raise TimeoutError("Isaac Sim environment topics not available; start scripts/omnitec_stack_env.py --namespace " + self.namespace)
 
     # ------------------------------------------------------------------ operator (real robot)

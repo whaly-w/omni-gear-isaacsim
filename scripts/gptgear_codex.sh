@@ -23,7 +23,7 @@
 set -euo pipefail
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-/home/whaly/omnitech_ws/github_dirs/GPT-GEAR}"
+GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-/home/whaly/omnitec_ws/githubs/GPT-GEAR}"
 ROS_DISTRO="${ROS_DISTRO:-jazzy}"
 SIM_PYTHON="${SIM_PYTHON:-/usr/bin/python3}"   # system python: has rclpy, numpy, scipy, PIL
 TASK="${TASK:-gptgear_stackbox}"   # or gptgear_stackbox_twohand (also: --task NAME)

@@ -1,0 +1,274 @@
+diff --git a/src/control/profiles.py b/src/control/profiles.py
+index 06928a1..f24f584 100644
+--- a/src/control/profiles.py
++++ b/src/control/profiles.py
+@@ -1,12 +1,25 @@
+ """Serializable, simulator-independent control capabilities."""
+ from copy import deepcopy
+-from environments.benchmarks import BENCHMARKS
++from environments.benchmarks import BENCHMARKS, TASKS
+ 
++# isaacsim-omnitec: the model's camera set depends on the task (the only benchmark where it does).
++OMNITEC_CAMERAS = ['scene_camera', 'left_wrist_camera', 'right_wrist_camera']
++OMNITEC_TASK_CAMERAS = {'gptgear_stackbox_wristcam': ['left_wrist_camera', 'right_wrist_camera']}
+ 
+-def control_profile(benchmark):
++
++def profile_task(benchmark, task):
++    """The task the profile depends on: kept for isaacsim-omnitec only, None elsewhere."""
++    if benchmark != 'isaacsim-omnitec' or task is None:
++        return None
++    if task not in TASKS[benchmark]:
++        raise ValueError(f'unknown {benchmark} task: {task}')
++    return task
++
++
++def control_profile(benchmark, task=None):
+     if benchmark not in BENCHMARKS:
+         raise ValueError(f'unknown benchmark: {benchmark}')
+-    arms = ('left', 'right') if benchmark in ('robodojo', 'robocasa-gr1', 'robotwin') else ('robot0',)
++    arms = ('left', 'right') if benchmark in ('robodojo', 'robocasa-gr1', 'robotwin', 'isaacsim-omnitec') else ('robot0',)
+     profile = dict(
+         arms={arm: dict(pose_key=f'{arm}_ee_pose',
+                         control_point=f'{arm}_ee' if benchmark == 'robodojo' else 'robot0_grip_site',
+@@ -35,10 +48,16 @@ def control_profile(benchmark):
+             gripper_position_limits_m=[0.0, 0.04])
+         profile.update(cameras=['head', 'wrist'], environment_frame='robot_base',
+                        budget_unit='control_step', gripper_tolerance_m=0.00005)
++    elif benchmark == 'isaacsim-omnitec':
++        for arm in arms:
++            profile['arms'][arm].update(control_point=f'omnitec_{arm}_tcp_between_fingertips')
++        task = profile_task(benchmark, task)
++        profile.update(cameras=list(OMNITEC_TASK_CAMERAS.get(task, OMNITEC_CAMERAS)),
++                       budget_unit='ros_joint_command_step')
+     return profile
+ 
+ 
+-def validate_profile(profile, benchmark):
+-    if profile != control_profile(benchmark):
++def validate_profile(profile, benchmark, task=None):
++    if profile != control_profile(benchmark, task):
+         raise ValueError('incompatible control profile')
+     return deepcopy(profile)
+diff --git a/src/environments/__init__.py b/src/environments/__init__.py
+index c0ff1f3..23e9a5d 100644
+--- a/src/environments/__init__.py
++++ b/src/environments/__init__.py
+@@ -1,8 +1,13 @@
+ """Locate environment packages without importing simulation dependencies."""
+ from environments.benchmarks import BENCHMARKS
+ 
++# Benchmarks whose environment package lives outside GPT-GEAR (on PYTHONPATH via --env-root).
++EXTERNAL_PACKAGES = {'isaacsim-omnitec': 'gptgear_isaacsim'}
++
+ 
+ def environment_package(benchmark):
+     if benchmark not in BENCHMARKS:
+         raise ValueError(f'unknown benchmark: {benchmark}')
++    if benchmark in EXTERNAL_PACKAGES:
++        return EXTERNAL_PACKAGES[benchmark]
+     return 'environments.' + benchmark.replace('-', '_')
+diff --git a/src/environments/benchmarks.py b/src/environments/benchmarks.py
+index d45a442..3ca7f1d 100644
+--- a/src/environments/benchmarks.py
++++ b/src/environments/benchmarks.py
+@@ -3,7 +3,8 @@ import json
+ import re
+ from pathlib import Path
+ 
+-BENCHMARKS = ('robodojo', 'libero-plus', 'libero-geomotion', 'robocasa-gr1', 'univtac', 'robotwin')
++BENCHMARKS = ('robodojo', 'libero-plus', 'libero-geomotion', 'robocasa-gr1', 'univtac', 'robotwin',
++              'isaacsim-omnitec')
+ TASKS = json.loads(Path(__file__).with_name('tasks.json').read_text())
+ TACTILE_MODES = ('none', 'image', 'force', 'image-force')
+ DEFAULTS = {
+@@ -14,6 +15,8 @@ DEFAULTS = {
+     'robocasa-gr1': dict(max_native_steps=1000, image_size=256, measured_depth=True),
+     'univtac': dict(max_native_steps=400, max_policy_actions=40, control_decimation=6,
+                     image_width=480, image_height=270, tactile_mode='force'),
++    # Isaac Sim omnitec-bot (external package gptgear_isaacsim, GPT-Gear-IsaacSim workspace).
++    'isaacsim-omnitec': dict(max_native_steps=1500, image_size=512),
+ }
+ PATH_OPTIONS = {'robocasa-gr1': ('robosuite_root', 'data_root')}
+ EPISODE_OPTIONS = set().union(*(set(v) for v in DEFAULTS.values()))
+diff --git a/src/environments/tasks.json b/src/environments/tasks.json
+index 1509a5d..f5f8daf 100644
+--- a/src/environments/tasks.json
++++ b/src/environments/tasks.json
+@@ -96,5 +96,11 @@
+     "libero_rp/33",
+     "libero_rp/34",
+     "libero_rp/35"
++  ],
++  "isaacsim-omnitec": [
++    "gptgear_stackbox",
++    "gptgear_stackbox_twohand",
++    "gptgear_stackbox_wristcam",
++    "gptgear_boxinbox"
+   ]
+ }
+diff --git a/src/execution/cli.py b/src/execution/cli.py
+index a52630e..254ff3a 100644
+--- a/src/execution/cli.py
++++ b/src/execution/cli.py
+@@ -17,10 +17,10 @@ def doctor(argv):
+     selector.add_argument('--task')
+     selector.add_argument('--benchmark', required=True, choices=BENCHMARKS)
+     if '-h' in argv or '--help' in argv:
+-        print('Usage: gpt-gear doctor --benchmark {robodojo,libero-plus,libero-geomotion,robocasa-gr1,univtac,robotwin} --env-root PATH --sim-python PATH [--task TASK] [run options]')
++        print('Usage: gpt-gear doctor --benchmark {' + ','.join(BENCHMARKS) + '} --env-root PATH --sim-python PATH [--task TASK] [run options]')
+         return 0
+     selected, rest = selector.parse_known_args(argv)
+-    task = selected.task or dict(robodojo='align_blocks', **{'libero-plus':'libero_spatial/0', 'libero-geomotion':'libero_rp/0', 'robocasa-gr1':TASKS['robocasa-gr1'][0], 'univtac':'insert_HDMI', 'robotwin':'adjust_bottle'})[selected.benchmark]
++    task = selected.task or dict(robodojo='align_blocks', **{'libero-plus':'libero_spatial/0', 'libero-geomotion':'libero_rp/0', 'robocasa-gr1':TASKS['robocasa-gr1'][0], 'univtac':'insert_HDMI', 'robotwin':'adjust_bottle', 'isaacsim-omnitec':'gptgear_stackbox'})[selected.benchmark]
+     args = parse_args([task, str(Path.cwd() / '.cache/doctor-unused'),
+                        '--benchmark', selected.benchmark, *rest])
+     backend = get_backend(args.benchmark)
+@@ -33,6 +33,7 @@ def doctor(argv):
+         'robocasa-gr1': ('robocasa', 'robosuite', 'mujoco', 'mink', 'numpy', 'PIL', 'h5py', 'scipy'),
+         'robotwin': ('sapien', 'torch', 'numpy', 'PIL', 'yaml', 'envs'),
+         'univtac': ('isaaclab', 'isaacsim', 'torch', 'uipc', 'numpy', 'PIL'),
++        'isaacsim-omnitec': ('rclpy', 'numpy', 'scipy', 'PIL', 'gptgear_isaacsim'),
+     }[args.benchmark]
+     script = 'import importlib.util,json,sys; print(json.dumps({"python":sys.version,"modules":{n:bool(importlib.util.find_spec(n)) for n in ' + repr(names) + '}}))'
+     check = subprocess.run([str(args.sim_python), '-c', script], env=backend.environment(args),
+diff --git a/src/execution/launcher.py b/src/execution/launcher.py
+index 8c92c23..e69b2ee 100644
+--- a/src/execution/launcher.py
++++ b/src/execution/launcher.py
+@@ -221,7 +221,7 @@ def validate_session(value, args):
+     try:
+         validate_capabilities(value)
+         if any(value[k] != v for k, v in capabilities(
+-                args.depth_estimation, args.reference_manifest_sha256, args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None)).items()):
++                args.depth_estimation, args.reference_manifest_sha256, args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None), task=args.task).items()):
+             raise ValueError('session capabilities disagree')
+         endpoint = urlsplit(value['endpoint'])
+         valid = (value['protocol'] == 'sim-codex-v1'
+@@ -384,7 +384,7 @@ def _run(args):
+                     prompt_sha256=hashlib.sha256(prompt_bytes).hexdigest(),
+                     instruction_role='developer', sandbox='danger-full-access',
+                     network_access=True, approval_policy='never',
+-                    **capabilities(args.depth_estimation, args.reference_manifest_sha256, args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None)),
++                    **capabilities(args.depth_estimation, args.reference_manifest_sha256, args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None), task=args.task),
+                     feedback_storage_version=FEEDBACK_FORMAT_VERSION,
+                     tool_output_token_limit=DEFAULT_TOOL_OUTPUT_TOKEN_LIMIT)
+     processes = []
+diff --git a/src/execution/prompts.py b/src/execution/prompts.py
+index 0550c5d..f662b2a 100644
+--- a/src/execution/prompts.py
++++ b/src/execution/prompts.py
+@@ -4,21 +4,26 @@ import json
+ 
+ from environments import environment_package
+ from perception.modalities import observation_profile
+-from control.profiles import control_profile
++from control.profiles import control_profile, profile_task
+ from demonstrations.common import reference_enabled
+ 
+ 
+ def evaluation_prompt(args):
+     specific = files(environment_package(args.benchmark)).joinpath('prompts')
+     observation = observation_profile(
+-        args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None))
++        args.benchmark, getattr(args, 'tactile_mode', None), getattr(args, 'measured_depth', None),
++        profile_task(args.benchmark, args.task))
+     parts = [specific.joinpath('control.md').read_text(encoding='utf-8')]
+     if args.depth_estimation:
+         parts.append(specific.joinpath('depth_estimation.md').read_text(encoding='utf-8'))
+     if reference_enabled(args):
+         parts.append(specific.joinpath('reference.md').read_text(encoding='utf-8'))
+-    parts.append('Current benchmark control capabilities:\n' + json.dumps(control_profile(args.benchmark)))
++    parts.append('Current benchmark control capabilities:\n' + json.dumps(control_profile(args.benchmark, profile_task(args.benchmark, args.task))))
+     parts.append('Observation capabilities:\n' + json.dumps(observation))
+     if observation['measured_depth']:
+         parts.append(specific.joinpath('measured_depth.md').read_text(encoding='utf-8'))
++    if args.benchmark == 'isaacsim-omnitec':  # per-task addendum, appended after the shared prompt
++        addendum = specific.joinpath('tasks', args.task + '.md')
++        if addendum.is_file():
++            parts.append(addendum.read_text(encoding='utf-8'))
+     return '\n'.join(parts)
+diff --git a/src/execution/session.py b/src/execution/session.py
+index 1b86844..ccb79df 100644
+--- a/src/execution/session.py
++++ b/src/execution/session.py
+@@ -74,7 +74,8 @@ class Session:
+         for value in (connect_timeout, idle_timeout, request_timeout):
+             if not math.isfinite(value) or value <= 0:
+                 raise ValueError('timeouts must be finite and positive')
+-        self.capabilities = capabilities(depth_estimation, reference_manifest_sha256, native.benchmark, getattr(native, 'tactile_mode', None), getattr(native, 'measured_depth', None))
++        self.capabilities = capabilities(depth_estimation, reference_manifest_sha256, native.benchmark, getattr(native, 'tactile_mode', None), getattr(native, 'measured_depth', None),
++                                         task=getattr(native, 'task', None))
+         self.depth_estimation = depth_estimation
+         self.measured_depth = self.capabilities['measured_depth']
+         self.reference_manifest_sha256 = reference_manifest_sha256
+diff --git a/src/perception/modalities.py b/src/perception/modalities.py
+index c0a1376..02f942d 100644
+--- a/src/perception/modalities.py
++++ b/src/perception/modalities.py
+@@ -6,11 +6,11 @@ from control.profiles import control_profile
+ TACTILE_NAMES = ('left_tactile', 'right_tactile')
+ 
+ 
+-def observation_profile(benchmark, tactile_mode=None, measured_depth=None):
++def observation_profile(benchmark, tactile_mode=None, measured_depth=None, task=None):
+     measured_depth = benchmark == 'robocasa-gr1' if measured_depth is None else measured_depth
+     if type(measured_depth) is not bool or (measured_depth and benchmark != 'robocasa-gr1'):
+         raise ValueError('measured depth requires robocasa-gr1')
+-    result = dict(rgb_cameras=control_profile(benchmark)['cameras'], measured_depth=measured_depth)
++    result = dict(rgb_cameras=control_profile(benchmark, task)['cameras'], measured_depth=measured_depth)
+     if benchmark != 'univtac':
+         if tactile_mode is not None:
+             raise ValueError('tactile options require univtac')
+diff --git a/src/protocol/contracts.py b/src/protocol/contracts.py
+index 8166b13..ba750bb 100644
+--- a/src/protocol/contracts.py
++++ b/src/protocol/contracts.py
+@@ -1,22 +1,26 @@
+ """Shared, stdlib-only capability handshake (no legacy-default guessing)."""
+ 
+-from control.profiles import control_profile, validate_profile
++from control.profiles import control_profile, profile_task, validate_profile
+ from protocol.feedback import FEEDBACK_FORMAT_VERSION
+ 
+ CAPABILITY_VERSION = "sim-control-v2"
+ 
+ 
+-def capabilities(depth_estimation, reference_manifest_sha256=None, benchmark="robodojo", tactile_mode=None, measured_depth=None):
++def capabilities(depth_estimation, reference_manifest_sha256=None, benchmark="robodojo", tactile_mode=None, measured_depth=None,
++                 task=None):
++    task = profile_task(benchmark, task)
+     result = dict(
+         capability_version=CAPABILITY_VERSION,
+-        benchmark=benchmark, control_profile=control_profile(benchmark),
++        benchmark=benchmark, control_profile=control_profile(benchmark, task),
+         feedback_format_version=FEEDBACK_FORMAT_VERSION,
+         depth_estimation=depth_estimation,
+         reference_enabled=reference_manifest_sha256 is not None,
+         reference_manifest_sha256=reference_manifest_sha256,
+     )
+     from perception.modalities import observation_profile
+-    result["observation_profile"] = observation_profile(benchmark, tactile_mode, measured_depth)
++    result["observation_profile"] = observation_profile(benchmark, tactile_mode, measured_depth, task)
++    if task is not None:  # isaacsim-omnitec only: the camera set depends on the task
++        result["profile_task"] = task
+     result['measured_depth'] = result['observation_profile']['measured_depth']
+     validate_capabilities(result)
+     return result
+@@ -31,11 +35,14 @@ def validate_capabilities(value):
+         or "reference_manifest_sha256" not in value
+     ):
+         raise ValueError("missing or incompatible control capabilities")
+-    validate_profile(value.get("control_profile"), value.get("benchmark"))
++    task = value.get("profile_task")
++    if ("profile_task" in value) != (value.get("benchmark") == "isaacsim-omnitec") or profile_task(value.get("benchmark"), task) != task:
++        raise ValueError("missing or incompatible profile task")
++    validate_profile(value.get("control_profile"), value.get("benchmark"), task)
+     from perception.modalities import observation_profile
+     observed = value.get('observation_profile')
+     if not isinstance(observed, dict) or observed != observation_profile(
+-            value['benchmark'], observed.get('tactile_mode'), observed.get('measured_depth')):
++            value['benchmark'], observed.get('tactile_mode'), observed.get('measured_depth'), task):
+         raise ValueError('incompatible observation profile')
+     if (type(value.get('measured_depth')) is not bool or value['measured_depth'] != observed['measured_depth']
+             or (value['measured_depth'] and value['depth_estimation'])):

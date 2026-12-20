@@ -86,6 +86,7 @@ class IsaacOmnitecNative:
         self.grippers = dict(left="open", right="open")
         self.client = self.video = None
         self._camera_metadata = None
+        self._video_only_cameras = set()  # optional cameras without calibration, already reported
         # Integral correction of steady-state drive error (gravity sag) per arm joint.
         self.bias = {arm: np.zeros(len(L.ARM_JOINTS)) for arm in L.ARMS}
         self._ik_targets = {}
@@ -195,10 +196,25 @@ class IsaacOmnitecNative:
             rgb = images[camera]
             if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
                 raise ValueError("invalid Isaac Sim RGB observation")
+            if rgb.shape[:2] != (size, size):
+                rgb = np.asarray(Image.fromarray(rgb).resize((size, size), Image.BILINEAR))
             if self._camera_metadata is None or camera not in self._camera_metadata:
                 info = self.client.camera_info(camera)
+                problem = None
                 if info is None:
-                    raise ValueError(f"camera_info missing for {camera}")
+                    problem = f"camera_info missing for {camera}"
+                elif not (info[0][0, 0] > 0 and info[0][1, 1] > 0):  # an uncalibrated driver publishes zeros
+                    field = "p" if L.rectified(camera, self.real) else "k"
+                    problem = f"camera_info for {camera} has no calibration ({field} is zero)"
+                if problem:
+                    if camera in self.required_cameras:
+                        raise ValueError(f"{problem}; see docs/camera-calibration.md")
+                    # Optional camera (real robot, not one of the model's): recorded in the video only.
+                    if camera not in self._video_only_cameras:
+                        self._video_only_cameras.add(camera)
+                        print(f"[cameras] {problem}: {camera} is recorded in the video only", flush=True)
+                    views[camera] = dict(rgb=rgb)
+                    continue
                 k, (h, w) = info
                 k = k.copy()
                 k[0] *= size / w
@@ -218,8 +234,6 @@ class IsaacOmnitecNative:
                                         calibration_mount_signature=f"omnitec_bot:{frame}:f{L.WRIST_FOCAL if reference != 'environment' else L.SCENE_FOCALS[self.scene]}")
             else:
                 metadata[camera] = self._camera_metadata[camera]
-            if rgb.shape[:2] != (size, size):
-                rgb = np.asarray(Image.fromarray(rgb).resize((size, size), Image.BILINEAR))
             views[camera] = dict(metadata[camera], rgb=rgb)
         self._camera_metadata = metadata
         self.views = views

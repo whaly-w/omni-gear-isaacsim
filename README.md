@@ -43,7 +43,7 @@ git clone --recurse-submodules https://github.com/whaly-w/omni-gear-isaacsim.git
 | What you need | Variable that points to it | Notes |
 |---|---|---|
 | Isaac Sim 6.2 (standalone install) | `ISAAC_SIM_DIR` | The folder that contains `python.sh`. Only used in the commands you type below. |
-| A [GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR) checkout | `GPT_GEAR_ROOT` | Must have its `codex-mcp` venv built (`.venvs/codex-mcp`, with `gpt-gear` and `mcp` installed). |
+| A [GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR) checkout | `GPT_GEAR_ROOT` | Must have its `codex-mcp` venv built (`.venvs/codex-mcp`, with `gpt-gear` and `mcp` installed), and this repository's patch applied (see [Patch GPT-GEAR](#patch-gpt-gear-once-per-checkout)). |
 | ROS 2 (Jazzy) | `ROS_DISTRO` (default `jazzy`) | Installed under `/opt/ros/<distro>`; the wrapper scripts source it themselves. |
 | Codex CLI or Claude Code | none | Must be on `PATH` and logged in. |
 
@@ -56,6 +56,35 @@ export GPT_GEAR_ROOT=/path/to/GPT-GEAR
 
 `TASK` picks the task for the wrapper scripts (default `gptgear_stackbox`; `--task NAME` does the same), and
 `OMNITEC_ROS_NAMESPACE` puts a sim's topics under a namespace when running several sims at once.
+
+### Patch GPT-GEAR (once per checkout)
+
+Upstream GPT-GEAR does not know this environment. [patches/gpt-gear-isaacsim-omnitec.patch](patches/gpt-gear-isaacsim-omnitec.patch)
+registers it: the `isaacsim-omnitec` benchmark and its four tasks, the `gptgear_isaacsim` package as its code,
+the per-task camera set (wrist cameras only for `gptgear_stackbox_wristcam`) and the per-task prompts.
+Without it every command fails with `argument --benchmark: invalid choice: 'isaacsim-omnitec'`.
+
+Apply it once to each GPT-GEAR checkout (on every machine, and again after a fresh clone), from this folder:
+
+```bash
+git -C "$GPT_GEAR_ROOT" apply --check "$PWD/patches/gpt-gear-isaacsim-omnitec.patch"   # test only, changes nothing
+git -C "$GPT_GEAR_ROOT" apply "$PWD/patches/gpt-gear-isaacsim-omnitec.patch"
+```
+
+The patch edits files under GPT-GEAR's `src/` without committing; the `codex-mcp` venv is an editable install,
+so nothing needs rebuilding. `scripts/gptgear_codex.sh doctor` printing a JSON report (not `invalid choice`)
+confirms it.
+
+- **Already applied?** `git -C "$GPT_GEAR_ROOT" apply -R --check "$PWD/patches/gpt-gear-isaacsim-omnitec.patch"`
+  succeeds only if it is. Add `-R` without `--check` to undo it.
+- **Does not apply** (upstream changed the same code): it was made against GPT-GEAR commit `77a538a`, so either
+  `git -C "$GPT_GEAR_ROOT" checkout 77a538a` first, or use `apply --3way` and fix any conflicts by hand, then
+  save the new version with `git -C "$GPT_GEAR_ROOT" diff -- src > patches/gpt-gear-isaacsim-omnitec.patch`.
+- **Changed GPT-GEAR further?** Save the patch again with the same `git diff` command.
+
+The patch holds no machine paths. Those come from `GPT_GEAR_ROOT` and this folder (the wrapper scripts pass it
+as `--env-root`); if this repository sits somewhere other than `/home/whaly/omnitec_ws/omni-gear-isaacsim`, also
+update `env_root` in `configs/queues/*.json`. Details: [docs/architecture.md](docs/architecture.md#changes-inside-gpt-gear).
 
 ### Running
 
@@ -118,4 +147,4 @@ Layouts, seeds and success checks are in [docs/tasks.md](docs/tasks.md).
 | [docs/hardware.md](docs/hardware.md) | Running on the real robot (`--real`): what the robot must publish, the operator query/verdict topics, camera calibration status |
 | [docs/camera-calibration.md](docs/camera-calibration.md) | Camera calibration guideline: lens (`camera_info`) and ArUco hand-eye calibration for the USB cameras, step by step |
 | [docs/ros-interface.md](docs/ros-interface.md) | What each MCP tool call does over ROS 2: topics, types, directions |
-| [docs/architecture.md](docs/architecture.md) | How GPT-GEAR, ROS 2 and Isaac Sim connect; topics, robot limits, repository layout, GPT-GEAR edits |
+| [docs/architecture.md](docs/architecture.md) | What is what (model, GPT-GEAR, adapter, robot, operator) and how they connect, in the sim and on the real robot; topics, robot limits, repository layout, GPT-GEAR edits |

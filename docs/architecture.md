@@ -2,6 +2,71 @@
 
 [Back to README](../README.md)
 
+## What is what
+
+Five pieces take part in an episode. Only the last two differ between the sim and the real robot.
+
+| Piece | What it is | Where |
+|---|---|---|
+| **Model** | The AI agent: Codex or Claude Code. It looks at camera images and the robot state, and decides small gripper moves. It only calls four tools (`observe`, `act`, `status`, `finish`); it never sees ROS 2, joint commands or the true object poses. | Started by `scripts/gptgear_codex.sh` or `scripts/gptgear_claude.sh` |
+| **GPT-GEAR** | The benchmark framework (a separate repository, `GPT_GEAR_ROOT`). It runs the episode: writes the prompts, starts the model, serves the tools as the `sim` MCP server, checks each observation, and writes the output folder. It knows nothing about this robot. | [GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR), with the small edits listed [below](#changes-inside-gpt-gear) |
+| **Adapter** | Our code that plugs this robot into GPT-GEAR. GPT-GEAR passes each tool call to it; the adapter turns `act` into joint targets with IK, publishes them, waits for the arm to settle and captures fresh images. It is the only ROS 2 node on the agent side. GPT-GEAR calls it the *simulator process* or *native* environment, even when it drives the real robot. | `gptgear_isaacsim/` (table below) |
+| **Robot** | Either Isaac Sim or the real omnitec-bot. Both take the same joint commands and publish the same joint states and camera images, under the namespace `/omnitec_bot`. | Sim: `scripts/omnitec_stack_env.py`. Real: `omniteclab-deployment` |
+| **Judge** | Decides success. In the sim, the sim itself (`task/object_poses`, checked by the adapter). On the real robot, a person: the **operator**, who also places the boxes. | Sim: `layout.py`. Real: `scripts/operator_console.py` |
+
+The adapter's files:
+
+| File | Job |
+|---|---|
+| `backend.py` | Tells GPT-GEAR how to start the adapter (standard library only, so GPT-GEAR can import it) |
+| `simulator.py` | The entry point GPT-GEAR starts; creates `native.IsaacOmnitecNative` |
+| `native.py` | The episode logic: reset, one step per `act`, the step limit, image capture, success check, operator queries on the real robot |
+| `kinematics.py` | Forward and inverse kinematics from the URDF (numpy only) |
+| `ros_client.py` | The ROS 2 node: subscribes to joint states and images, publishes joint commands and the operator query |
+| `layout.py` | Shared definitions, also imported by the sim: topic names, cameras, seeds and box layouts, home pose, success checks |
+
+### One step, end to end
+
+1. The model reads the latest camera images and robot state (`observe`).
+2. It calls `act` with a small move for one or both grippers: a position change, a rotation change,
+   and optionally open or close.
+3. GPT-GEAR passes the call to the adapter, which solves IK and publishes one `joint_command`.
+4. The robot moves. The adapter watches `joint_states` until the joints settle.
+5. The adapter checks success (the sim's object poses, or the operator), captures fresh images and
+   returns them to the model through GPT-GEAR.
+
+Each tool call's topics are listed in [ros-interface.md](ros-interface.md#what-happens-on-each-tool-call).
+
+### On the real robot
+
+The agent side is the same; `--real` (or `OMNITEC_TARGET=real`) only changes the reset, the success
+check and the wrist camera topics ([hardware.md](hardware.md)). The robot side comes from two launch
+files in `omniteclab-deployment` (package `omniteclab_bringup`):
+
+```
+Codex / Claude ──MCP──> GPT-GEAR ──> adapter (gptgear_isaacsim, --real)
+                                       │   ▲   ▲
+             /omnitec_bot/joint_command│   │   │ /omnitec_bot/{left_arm,right_arm}/image_rect + camera_info
+                                       ▼   │   │
+   omnitec_bot_robot_controller_bringup    │   omnitec_bot_cameras.launch.py
+     ros2_control: robot_controller        │     camera_publisher ── <arm>/image_raw + camera_info
+       (DeltaChunkController) ──> servos   │     (USB camera, 1280×720 rgb8)         │
+     joint_state_broadcaster ──────────────┘                                        ▼
+       /omnitec_bot/joint_states               image_proc rectify_node ── <arm>/image_rect
+
+   operator (scripts/operator_console.py) <── task/operator_query ── adapter
+                                          ── task/operator_verdict ──>
+```
+
+- **Joints:** the controller reads `joint_command` and drives the servos over USB serial;
+  `joint_state_broadcaster` publishes `joint_states`. `robot_state_publisher` turns them into TF, which
+  only the camera calibration uses.
+- **Wrist cameras:** the wide-angle images must be rectified before use, so the adapter reads
+  `image_rect` with the camera matrix `p` from `camera_info`. The rectify nodes must run for the whole
+  episode ([camera calibration](camera-calibration.md#fisheye-lenses)).
+- **No sim topics:** `task/reset`, `task/scene`, `task/object_poses` and `clock` don't exist. The
+  operator places the boxes and answers the success queries instead.
+
 ## How the pieces talk
 
 GPT-GEAR never talks to Isaac Sim directly: everything goes over ROS 2 topics.
@@ -64,10 +129,18 @@ All under the sim's namespace. What each MCP tool call sends and waits for is in
 
 ## Changes inside GPT-GEAR
 
-The benchmark is registered with small edits in the GPT-GEAR checkout (see
-`git -C ../github_dirs/GPT-GEAR diff`):
+The benchmark is registered with small edits in the GPT-GEAR checkout. They are kept in this
+repository as [patches/gpt-gear-isaacsim-omnitec.patch](../patches/gpt-gear-isaacsim-omnitec.patch)
+(made against GPT-GEAR `77a538a`). A fresh GPT-GEAR clone does not have them, and every command then
+fails with `argument --benchmark: invalid choice: 'isaacsim-omnitec'`. Apply them once per checkout:
 
-- `environments/benchmarks.py`: benchmark, defaults, the four task names.
+```bash
+git -C "$GPT_GEAR_ROOT" apply "$PWD/patches/gpt-gear-isaacsim-omnitec.patch"
+```
+
+The edits:
+
+- `environments/benchmarks.py` and `environments/tasks.json`: benchmark, defaults, the four task names.
 - `environments/__init__.py`, `control/profiles.py`, `execution/session.py`, `execution/cli.py`.
 - `execution/prompts.py`: appends `prompts/tasks/<task>.md`.
 
@@ -75,7 +148,7 @@ For `gptgear_stackbox_wristcam` the camera set depends on the task, for this ben
 
 - `control_profile()` and `observation_profile()` take an optional `task` (`OMNITEC_TASK_CAMERAS` in
   `control/profiles.py`).
-- `protocol/contracts.py`, `execution/session.py`, `execution/launcher.py` and `execution/prompts.py`
+- `perception/modalities.py`, `protocol/contracts.py`, `execution/session.py`, `execution/launcher.py` and `execution/prompts.py`
   pass it on.
 - The handshake records it as `profile_task` (omnitec only), so GPT-GEAR still rejects any observation
   whose cameras differ from the task's list. Other benchmarks are unchanged.
