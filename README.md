@@ -145,6 +145,6 @@ Layouts, seeds and success checks are in [docs/tasks.md](docs/tasks.md).
 | [docs/results.md](docs/results.md) | Every model and scripted run so far, with videos |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors and what they mean |
 | [docs/hardware.md](docs/hardware.md) | Running on the real robot (`--real`): what the robot must publish, the operator query/verdict topics, camera calibration status |
-| [docs/camera-calibration.md](docs/camera-calibration.md) | Camera calibration guideline: lens (`camera_info`) and ArUco hand-eye calibration for the USB cameras, step by step |
+| [Camera calibration guideline](https://github.com/whaly-w/omniteclab-deployment/blob/main/omniteclab_ros2_ws/docs/camera-calibration.md) (in omniteclab-deployment) | Camera calibration guideline: lens (`camera_info`) and ArUco hand-eye calibration for the USB cameras, step by step |
 | [docs/ros-interface.md](docs/ros-interface.md) | What each MCP tool call does over ROS 2: topics, types, directions |
 | [docs/architecture.md](docs/architecture.md) | What is what (model, GPT-GEAR, adapter, robot, operator) and how they connect, in the sim and on the real robot; topics, robot limits, repository layout, GPT-GEAR edits |

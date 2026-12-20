@@ -215,7 +215,8 @@ CAMERAS = {
 # Real robot only: cameras read rectified. Their 175 deg wide-angle (fisheye) lenses can't be described by
 # the pinhole K that GPT-GEAR uses, so image_proc's rectify node turns <sub>/image_raw + camera_info
 # into <sub>/image_rect, whose intrinsics are camera_info.p (first 3x3), not k.
-# See docs/camera-calibration.md#fisheye-lenses. The sim's cameras are pinhole and always use image_raw + k.
+# See "Fisheye lenses" in omniteclab-deployment's omniteclab_ros2_ws/docs/camera-calibration.md.
+# The sim's cameras are pinhole and always use image_raw + k.
 REAL_RECTIFIED_CAMERAS = ("left_wrist_camera", "right_wrist_camera")
 
 

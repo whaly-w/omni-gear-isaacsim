@@ -106,7 +106,7 @@ All topics are under the namespace (`--namespace NAME`, default `/omnitec_bot`).
 |---|---|---|---|
 | `joint_states` | `sensor_msgs/JointState` | robot → agent | The URDF's joint names, e.g. `left_arm_shoulder_pan`, `left_arm_left_finger`. Velocity is optional: if it's empty, it is estimated from successive positions. A driver may split the joints over several messages. |
 | `joint_command` | `sensor_msgs/JointState` | agent → robot | Position targets by joint name, about one message per step. The driver must enforce joint position and speed limits; the agent sends single targets with no trajectory or speed limit. |
-| `left_arm/image_rect`, `right_arm/image_rect` | `sensor_msgs/Image` | robot → agent | The wrist cameras' **rectified** images, from `image_proc`'s rectify node running on `image_raw` and `camera_info` (the wrist lenses are 175° wide-angle; see [camera calibration](camera-calibration.md#fisheye-lenses)). `rgb8`, `bgr8`, `rgba8` or `bgra8`; other encodings are ignored. The robot's camera launch (`omniteclab_bringup omnitec_bot_cameras.launch.py`) provides both: 1280×720 `rgb8` images and a rectify node per wrist camera. |
+| `left_arm/image_rect`, `right_arm/image_rect` | `sensor_msgs/Image` | robot → agent | The wrist cameras' **rectified** images, from `image_proc`'s rectify node running on `image_raw` and `camera_info` (the wrist lenses are 175° wide-angle; see [camera calibration](https://github.com/whaly-w/omniteclab-deployment/blob/main/omniteclab_ros2_ws/docs/camera-calibration.md#fisheye-lenses)). `rgb8`, `bgr8`, `rgba8` or `bgra8`; other encodings are ignored. The robot's camera launch (`omniteclab_bringup omnitec_bot_cameras.launch.py`) provides both: 1280×720 `rgb8` images and a rectify node per wrist camera. |
 | `left_arm/camera_info`, `right_arm/camera_info` | `sensor_msgs/CameraInfo` | robot → agent | Only `p` (its 3×3 part, which matches `image_rect`), `width` and `height` are used, so this must be a real calibration. All zeros stops the adapter with an error. |
 | `scene_camera/image_raw`, `scene_camera/camera_info` | as above | robot → agent | Not rectified: the image is used as it is, with `k`. Needed, and calibrated, only for `gptgear_stackbox` and `gptgear_stackbox_twohand`; otherwise optional (video only, and a missing calibration is only logged). |
 | `task/operator_query`, `task/operator_verdict` | `std_msgs/String` | both | See [The operator interface](#the-operator-interface). |
@@ -211,7 +211,8 @@ ros2 topic pub --once /omnitec_bot/task/operator_verdict std_msgs/String "{data:
   - eye-on-base for the scene camera, giving `base_link → optical frame` to replace the sim pose.
 
   The results would then be loaded from a calibration file (or TF) instead of the constants above.
-  The step-by-step procedure is in the [camera calibration guideline](camera-calibration.md).
+  The step-by-step procedure is in the [camera calibration guideline](https://github.com/whaly-w/omniteclab-deployment/blob/main/omniteclab_ros2_ws/docs/camera-calibration.md),
+  in the omniteclab-deployment repository.
 
 ## Before the first real run
 

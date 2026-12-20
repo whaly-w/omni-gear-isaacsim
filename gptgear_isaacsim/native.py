@@ -208,7 +208,8 @@ class IsaacOmnitecNative:
                     problem = f"camera_info for {camera} has no calibration ({field} is zero)"
                 if problem:
                     if camera in self.required_cameras:
-                        raise ValueError(f"{problem}; see docs/camera-calibration.md")
+                        raise ValueError(f"{problem}; see omniteclab-deployment's "
+                                         "omniteclab_ros2_ws/docs/camera-calibration.md")
                     # Optional camera (real robot, not one of the model's): recorded in the video only.
                     if camera not in self._video_only_cameras:
                         self._video_only_cameras.add(camera)

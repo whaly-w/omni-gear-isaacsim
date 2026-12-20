@@ -63,7 +63,7 @@ Codex / Claude ──MCP──> GPT-GEAR ──> adapter (gptgear_isaacsim, --re
   only the camera calibration uses.
 - **Wrist cameras:** the wide-angle images must be rectified before use, so the adapter reads
   `image_rect` with the camera matrix `p` from `camera_info`. The rectify nodes must run for the whole
-  episode ([camera calibration](camera-calibration.md#fisheye-lenses)).
+  episode ([camera calibration](https://github.com/whaly-w/omniteclab-deployment/blob/main/omniteclab_ros2_ws/docs/camera-calibration.md#fisheye-lenses)).
 - **No sim topics:** `task/reset`, `task/scene`, `task/object_poses` and `clock` don't exist. The
   operator places the boxes and answers the success queries instead.
 
