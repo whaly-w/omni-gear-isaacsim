@@ -179,6 +179,23 @@ ok means request handling; completed means all arm motions completed, not task s
 max_steps, stalled or incomplete tracking may leave motion unfinished: recompute each
 remaining displacement from NEW state, never replay the original increment.
 
+stalled means the arm made no progress for several steps before reaching the 0.002 m
+tolerance. It is not an error and never by itself a reason to call finish. Read why from
+final_dist_m and robot_state:
+- robot_state.<arm>_reach_limit is present when the arm's last commanded target lies just
+  outside its reach: short_of_target_m is how close the arm can get (up to 0.008 m) and
+  joints_at_limit names the joints at a limit. The arm IS at the closest reachable pose,
+  nothing is in the way. If rotation_unreachable is true, the position is reachable but not
+  with the requested gripper orientation: either a yaw that differs from psi (see the 5-DoF
+  constraint; resend with the corrected dquat) or a pitch that drives a joint in
+  joints_at_limit to its limit (tilt a few degrees, or accept the pose). Otherwise the position
+  itself is at the edge of the workspace. Either way, being a few mm short is usually fine:
+  treat the move as done and continue, or pick a target a little away from that spot. The
+  key is absent when the arm's last commanded target was reachable, and it describes only
+  that arm's most recent motion.
+- A stall a few cm short with no reach_limit usually means contact: something blocks the
+  arm. Back off, re-observe, and change the approach instead of pushing again.
+
 For known nonfatal outcomes, distinguish identity/occlusion uncertainty, empty or
 slipping grasp, unreached target and unresponsive object. Unknown causes stay unknown;
 pose error alone does not prove collision. Change one main hypothesis/parameter per

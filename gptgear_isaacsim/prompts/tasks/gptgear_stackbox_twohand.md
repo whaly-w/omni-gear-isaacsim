@@ -34,7 +34,8 @@ Using the second view:
   way (the arms meet near the centre of the table), back it off toward its own side before
   the working arm transfers or places, then bring it back to verify.
 - Viewpoint changes are bounded, evidence-based actions like any other: small steps near
-  the boxes or the other arm, and stop if feedback shows a stall or unexpected contact.
+  the boxes or the other arm; on a stall cm short or unexpected contact, stop that motion and back
+  off (a reach limit a few mm short is fine, see "Feedback").
 - At the end, the camera arm can provide the final verification view of red resting on blue.
 
 ## Task addendum: placing red on blue

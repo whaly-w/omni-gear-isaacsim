@@ -4,7 +4,7 @@
   "environments": {
     "isaac": {
       "benchmark": "isaacsim-omnitec",
-      "env_root": "/home/whaly/omnitec_ws/omni-gear-isaacsim",
+      "env_root": "../..",
       "sim_python": "/usr/bin/python3"
     }
   },
@@ -108,6 +108,56 @@
       "environment": "isaac",
       "task": "gptgear_stackbox_wristcam",
       "seed": 19
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 40
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 41
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 42
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 43
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 44
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 45
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 46
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 47
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 48
+    },
+    {
+      "environment": "isaac",
+      "task": "gptgear_stackbox_wristcam",
+      "seed": 49
     }
   ]
 }

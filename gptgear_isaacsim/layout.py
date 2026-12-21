@@ -109,12 +109,65 @@ def sample_boxinbox_layout(seed: int) -> dict:
 
 
 def stack_placement(seed: int) -> str:
-    """Stack-scene layout family of a seed: seeds 20-29 'centre', 30-39 'centre_side', else 'front'."""
+    """Stack-scene layout family of a seed: 20-29 'centre', 30-39 'centre_side', 40-49 'edge', else 'front'."""
     if 20 <= seed <= 29:
         return "centre"
     if 30 <= seed <= 39:
         return "centre_side"
+    if 40 <= seed <= 49:
+        return "edge"
     return "front"
+
+
+# Robot base origin, y in the table frame (table centre = 0, front edge at -TABLE_SIZE[1]/2).
+# The base's two side rails (aluminium profiles) end 0.30 m in front of base_link; 'edge' puts those
+# front ends flush with the table's front edge, so the robot faces out over the edge.
+ROBOT_TABLE_Y = 0.2  # every layout family except 'edge'
+RAIL_FRONT_EXTENT = 0.30
+ROBOT_TABLE_Y_EDGE = -0.4 + RAIL_FRONT_EXTENT  # -TABLE_SIZE[1] / 2 + RAIL_FRONT_EXTENT
+
+
+def robot_table_y(layout: dict) -> float:
+    return layout.get("robot_table_y", ROBOT_TABLE_Y)
+
+
+def table_world_xy(layout: dict) -> tuple[float, float]:
+    """Table centre in the world. The sim keeps the robot fixed at ROBOT_WORLD_POS and moves the table
+    instead, so 'robot at the table edge' only changes where the table sits relative to the robot."""
+    return 0.0, ROBOT_WORLD_POS[1] - robot_table_y(layout)
+
+
+# The table's front edge is at y = -0.30 in the 'edge' layout: box centres stay >= 3 cm inside it.
+EDGE_BOX_MIN_Y = -RAIL_FRONT_EXTENT + 0.03
+
+
+def edge_box_ok(arm: str, x: float, y: float) -> bool:
+    """Box centre (base frame) usable in the 'edge' layout for this working arm.
+
+    Region of the user's range x in [-0.4, 0.4], y in [-0.3, 0] that the arm reaches with the IK
+    (grasp at table height, hover over the other box and lift 7 cm; gripper 45-90 deg down) and that
+    keeps the box and fingers clear of the base: rails at |x| 0.145-0.165 up to y = -0.30, crossbar and
+    post at y ~ 0; the table's front edge at y = -0.30. The arms are mounted ~0.35 m up, so each one cannot work under its own shoulder:
+    between the rails it reaches only the far side of the centre line, plus a front strip on its own
+    side outside the rails. ox = x toward the arm's own side.
+    """
+    ox = x if arm == "left" else -x
+    between = abs(x) <= 0.095 and EDGE_BOX_MIN_Y <= y <= -0.06 and ox <= -0.07 - 0.6 * (y + 0.05)
+    own_front = 0.215 <= ox <= 0.38 and EDGE_BOX_MIN_Y <= y <= -0.25
+    return between or own_front
+
+
+def edge_box_yaw(arm: str, x: float, y: float) -> float:
+    """Box yaw (rad, about +z) whose faces line up with the arm's gripper at (x, y); in (-pi/4, pi/4]."""
+    xs, ys = SHOULDER_PIVOTS[arm]
+    yaw = math.atan2(x - xs, -(y - ys))
+    return (yaw + math.pi / 4) % (math.pi / 2) - math.pi / 4
+
+
+def object_quat(layout: dict, name: str) -> tuple[float, float, float, float]:
+    """Initial orientation (wxyz) of an object: a yaw from layout['yaw'] if given, else identity."""
+    yaw = layout.get("yaw", {}).get(name, 0.0)
+    return (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
 
 
 def sample_stack_layout(seed: int) -> dict:
@@ -143,6 +196,25 @@ def sample_stack_layout(seed: int) -> dict:
         red = (side * rng.uniform(0.04, 0.045), rng.uniform(-0.38, -0.37), z)
         blue = (-side * rng.uniform(0.04, 0.045), rng.uniform(-0.38, -0.37), z)
         arm = "left" if side > 0 else "right"  # red on the near side (+x is the left arm's side)
+    elif placement == "edge":
+        # Rail front ends at the table's front edge; boxes close to the base, between the arms. Rejection sampling
+        # in the user's range x [-0.4, 0.4], y [-0.3, 0], kept to what the working arm reaches.
+        def draw():
+            while True:
+                p = (rng.uniform(-0.4, 0.4), rng.uniform(-0.3, 0.0))
+                if edge_box_ok(arm, *p):
+                    return p
+        while True:
+            (rx, ry), (bx, by) = draw(), draw()
+            if 0.07 <= math.hypot(rx - bx, ry - by) <= 0.30:
+                break
+        red, blue = (rx, ry, z), (bx, by, z)
+        # Reaching across the centre, the arm plane meets an axis-aligned box 30-50 deg off its faces, and
+        # the closing fingers push it away (as in the centre layout). Turn each box to the working arm's
+        # gripper yaw there (gripper yaw = arm-plane yaw, see SHOULDER_PIVOTS), so the fingers meet faces.
+        yaws = {name: edge_box_yaw(arm, *p[:2]) for name, p in (("red", red), ("blue", blue))}
+        return {"red": red, "blue": blue, "arm": arm, "placement": placement,
+                "robot_table_y": ROBOT_TABLE_Y_EDGE, "yaw": yaws}
     elif placement == "centre_side":
         middle = (rng.uniform(-0.015, 0.015), rng.uniform(-0.39, -0.36), z)
         beside = (x0 + rng.uniform(-0.015, 0.015), rng.uniform(-0.43, -0.39), z)

@@ -132,6 +132,9 @@ wood = visual_material("/World/Looks/Wood", (0.55, 0.38, 0.22))
 metal = visual_material("/World/Looks/Metal", (0.25, 0.25, 0.27), 0.3)
 table_phys = physics_material("/World/PhysicsMaterials/Table", 0.8, 0.6)
 sx, sy = L.TABLE_SIZE
+# Parent xform: the 'edge' layouts move the table (not the fixed-base robot) so the robot sits at its back edge.
+table_xf = UsdGeom.Xform.Define(stage, "/World/Table")
+table_translate = UsdGeom.Xformable(table_xf).AddTranslateOp()
 add_box("/World/Table/Top", (sx, sy, 0.04), (0, 0, L.TABLE_HEIGHT - 0.02), wood, table_phys)
 leg_h = L.TABLE_HEIGHT - 0.04
 for i, (lx, ly) in enumerate([(1, 1), (1, -1), (-1, 1), (-1, -1)]):
@@ -140,6 +143,7 @@ for i, (lx, ly) in enumerate([(1, 1), (1, -1), (-1, 1), (-1, -1)]):
 # Dynamic objects of the selected scene
 box_phys = physics_material("/World/PhysicsMaterials/Box", *L.BOX_FRICTION)
 layout = L.sample_layout(args.seed, args.scene)
+table_translate.Set(Gf.Vec3d(*L.table_world_xy(layout), 0.0))
 OBJECTS = L.SCENES[args.scene]
 OBJECT_PATHS = {}
 
@@ -245,13 +249,14 @@ def apply_reset(seed):
     lay = L.sample_layout(seed, args.scene)
     n = len(OBJECTS)
     pos = np.array([L.base_to_world(lay[name]) for name in OBJECTS])
-    objects.set_world_poses(positions=pos, orientations=np.tile([1.0, 0.0, 0.0, 0.0], (n, 1)))
+    objects.set_world_poses(positions=pos, orientations=np.array([L.object_quat(lay, name) for name in OBJECTS]))
     objects.set_velocities(np.zeros((n, 3)), np.zeros((n, 3)))
+    table_translate.Set(Gf.Vec3d(*L.table_world_xy(lay), 0.0))
     robot.set_dof_positions(HOME)
     robot.set_dof_velocities(np.zeros_like(HOME))
     robot.set_dof_position_targets(HOME)
     where = " ".join(f"{name}={np.round(lay[name], 3)}" for name in OBJECTS)
-    extra = f" tray={lay['tray_placement']}" if "tray_placement" in lay else f" boxes={lay.get('placement')}"
+    extra = f" tray={lay['tray_placement']}" if "tray_placement" in lay else f" boxes={lay.get('placement')} robot_table_y={L.robot_table_y(lay):.2f}"
     print(f"[stack_env] reset scene={args.scene} seed={seed} arm={lay['arm']}{extra} {where}", flush=True)
 
 

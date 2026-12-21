@@ -30,6 +30,10 @@ BENCHMARK = "isaacsim-omnitec"
 CAMERAS = tuple(L.CAMERAS)  # scene_camera, left_wrist_camera, right_wrist_camera
 BUDGET_UNIT = "ros_joint_command_step"
 IK_POSITION_LIMIT = 0.008  # m; larger residuals mean the target is outside the workspace
+# Residuals between the controller's position tolerance and IK_POSITION_LIMIT are accepted, but the arm
+# can then only get that close: GPT-GEAR reports 'stalled' although it is at the closest reachable pose.
+# robot_state.<arm>_reach_limit says so (see "Feedback" in prompts/control.md).
+JOINT_LIMIT_MARGIN = 0.01  # rad; a joint this close to its limit counts as at the limit
 SETTLE_TIMEOUT = 1.5  # simulation seconds per native step (sim clock, not wall time)
 # Simulation seconds to let objects come to rest before confirming success (2026-12-18; before this,
 # success was latched at the step it first held, so a box that tipped off right after release counted).
@@ -49,6 +53,27 @@ YES_NO = dict(yes=("y", "yes"), no=("n", "no"))
 # camera just outside the camera mesh (see omnitec_stack_env.py); it is negligible elsewhere.
 WRIST_MOUNT = np.diag([1.0, -1.0, -1.0, 1.0])
 WRIST_MOUNT[2, 3] = 0.001
+
+
+def _check_intrinsics(topic, k, w, h, field="k"):
+    """Fail early, naming the topic, if a camera the model uses has no usable pinhole calibration.
+    k: the 3x3 intrinsics the adapter will use (camera_info.k, or p's 3x3 part for a rectified camera,
+    named by ``field``). GPT-GEAR would reject a bad one anyway, but only at the start of the session
+    and with a generic 'Invalid camera pinhole calibration'."""
+    problem = None
+    if w <= 0 or h <= 0:
+        problem = f"image size is {w}x{h}"
+    elif not np.any(k):
+        problem = f"{field} is all zeros (the camera is not calibrated)"
+    elif k[0, 0] <= 0 or k[1, 1] <= 0:
+        problem = f"focal lengths fx={k[0, 0]:g}, fy={k[1, 1]:g} in {field} must be positive"
+    elif not np.allclose(k[2], [0, 0, 1]):
+        problem = f"last row of {field} (3x3 part) is {k[2].tolist()}, expected [0, 0, 1]"
+    elif not (0 < k[0, 2] < w and 0 < k[1, 2] < h):
+        problem = f"principal point ({k[0, 2]:g}, {k[1, 2]:g}) in {field} is outside the {w}x{h} image"
+    if problem:
+        raise ValueError(f"{topic} has no usable calibration: {problem}. Calibrate the camera; see "
+                         "omniteclab-deployment's omniteclab_ros2_ws/docs/camera-calibration.md.")
 
 
 def _pose(t):
@@ -89,6 +114,7 @@ class IsaacOmnitecNative:
         self._video_only_cameras = set()  # optional cameras without calibration, already reported
         # Integral correction of steady-state drive error (gravity sag) per arm joint.
         self.bias = {arm: np.zeros(len(L.ARM_JOINTS)) for arm in L.ARMS}
+        self.reach_limit = {arm: None for arm in L.ARMS}  # last commanded target only partly reachable
         self._ik_targets = {}
         try:
             if args.task not in L.TASKS:
@@ -104,6 +130,12 @@ class IsaacOmnitecNative:
             # installed) are recorded in the video when present and shown as grey otherwise.
             self.required_cameras = tuple(self.control_profile["cameras"]) if self.real else CAMERAS
             self.client.wait_ready(timeout=60.0, cameras=self.required_cameras)
+            # The model's cameras must be calibrated: check before the arms move or the operator places
+            # boxes. Optional cameras are handled in _capture (an uncalibrated one is recorded in the video only).
+            for camera in self.required_cameras:
+                k, (h, w) = self.client.camera_info(camera)
+                _check_intrinsics(self.client.topics[camera + "/info"], k, w, h,
+                                  field="p" if L.rectified(camera, self.real) else "k")
             if self.real:
                 self._real_reset()
             else:
@@ -260,6 +292,8 @@ class IsaacOmnitecNative:
             state[f"{arm}_joint_positions"] = {n: round(float(v), 4) for n, v in zip(L.joint_names(arm), q)}
             state[f"{arm}_shoulder_pivot_xy"] = list(L.SHOULDER_PIVOTS[arm])
             state[f"{arm}_arm_plane_yaw_rad"] = arm_plane_yaw(arm, pose[:3])
+            if self.reach_limit[arm] is not None:
+                state[f"{arm}_reach_limit"] = self.reach_limit[arm]
         return state
 
     def observe(self):
@@ -285,7 +319,18 @@ class IsaacOmnitecNative:
         target[:3, :3] = quat_to_mat(delta.multiply(control["dquat"], pose[3:]))
         q0 = self._arm_q(arm, self.joints)
         q, pos_err, _ = self.kin.ik(arm, target, q0)
-        return q, pos_err
+        limit = None
+        if delta.POSITION_TOLERANCE < pos_err <= IK_POSITION_LIMIT:
+            # Why the arm cannot get within tolerance. The IK trades a few mm of position for an
+            # unreachable rotation (5-DoF), so the rotation residual alone does not show it: solve
+            # once more for position only.
+            lo, hi = self.kin.limits(arm)
+            _, pos_only_err, _ = self.kin.ik(arm, target, q0, rot_weight=0.0)
+            limit = dict(short_of_target_m=round(float(pos_err), 4),
+                         joints_at_limit=[n for n, v, a, b in zip(L.ARM_JOINTS, q, lo, hi)
+                                          if v <= a + JOINT_LIMIT_MARGIN or v >= b - JOINT_LIMIT_MARGIN],
+                         rotation_unreachable=bool(pos_only_err <= delta.POSITION_TOLERANCE))
+        return q, pos_err, limit
 
     def execute(self, commands):
         self._owner()
@@ -317,12 +362,13 @@ class IsaacOmnitecNative:
         for arm, control in controls.items():
             moving = bool(np.any(control["dpos"]) or np.any(np.asarray(control["dquat"][1:])))
             if moving:
-                q, pos_err = self._solve(arm, control, state)
+                q, pos_err, limit = self._solve(arm, control, state)
                 if pos_err > IK_POSITION_LIMIT:
                     failed.append(arm)  # outside the workspace: hold this arm
                 else:
                     self._ik_targets[arm] = q
                     lo, hi = self.kin.limits(arm)
+                    self.reach_limit[arm] = limit
                     targets.update(zip(L.joint_names(arm), map(float, np.clip(q + self.bias[arm], lo, hi))))
             if control["gripper"] is not None:
                 grippers[arm] = control["gripper"]

@@ -51,8 +51,9 @@ Run these two checks before the first episode, in this order. Neither one uses t
    scripts/gptgear_codex.sh smoke outputs/real_smoke --real --task gptgear_stackbox_wristcam --seed 0
    ```
 
-Both need `GPT_GEAR_ROOT` to point to a GPT-GEAR checkout with the `isaacsim-omnitec` benchmark
-registered (see [Changes inside GPT-GEAR](architecture.md#changes-inside-gpt-gear)). `smoke` exists
+Both need a GPT-GEAR checkout with the `isaacsim-omnitec` benchmark registered, found through
+`GPT_GEAR_ROOT` or next to this repository (see [Requirements](../README.md#requirements) in the README,
+and [Changes inside GPT-GEAR](architecture.md#changes-inside-gpt-gear)). `smoke` exists
 only on `scripts/gptgear_codex.sh`.
 
 ## Running an episode
@@ -216,6 +217,14 @@ ros2 topic pub --once /omnitec_bot/task/operator_verdict std_msgs/String "{data:
 
 ## Before the first real run
 
+- **Camera calibration (`camera_info`):** every camera the model uses must publish a real
+  calibration: `p` for the rectified wrist cameras, `k` for a raw camera. That means `fx` and `fy`
+  positive, the principal point inside the image, and last row `[0, 0, 1]`. An uncalibrated driver
+  usually publishes all zeros. The adapter checks this before the arms move, and stops with
+  `<topic> has no usable calibration: ...`. Calibrate following the
+  [camera calibration guideline](https://github.com/whaly-w/omniteclab-deployment/blob/main/omniteclab_ros2_ws/docs/camera-calibration.md).
+  Don't estimate `k` from the datasheet field of view: the 175° wrist lenses are fisheye, and a
+  pinhole formula doesn't describe them.
 - **Image orientation (one minute):** at the home pose, the top of each wrist image should be the far
   side of the table, and the right of the image the robot's right, as in the sim. If it's rotated, fix
   it in the driver; otherwise the camera pose GPT-GEAR is given won't match the image.

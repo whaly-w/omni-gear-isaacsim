@@ -22,7 +22,14 @@
 set -euo pipefail
 
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-/home/whaly/omnitec_ws/githubs/GPT-GEAR}"
+# GPT-GEAR checkout: $GPT_GEAR_ROOT if set, otherwise the first that exists of the layouts in use,
+# both next to this repository's parent folder (e.g. omnitec_ws/githubs/GPT-GEAR, omnitech_ws/github_dirs/GPT-GEAR).
+if [[ -z "${GPT_GEAR_ROOT:-}" ]]; then
+  for candidate in "$WS/../githubs/GPT-GEAR" "$WS/../github_dirs/GPT-GEAR"; do
+    if [[ -d "$candidate/src/environments" ]]; then GPT_GEAR_ROOT="$(cd "$candidate" && pwd)"; break; fi
+  done
+fi
+GPT_GEAR_ROOT="${GPT_GEAR_ROOT:-}"
 ROS_DISTRO="${ROS_DISTRO:-jazzy}"
 SIM_PYTHON="${SIM_PYTHON:-/usr/bin/python3}"   # system python: has rclpy, numpy, scipy, PIL
 MCP_PYTHON="${MCP_PYTHON:-$GPT_GEAR_ROOT/.venvs/codex-mcp/bin/python}"   # has gpt-gear + mcp==1.29.1
@@ -38,6 +45,10 @@ set -u
 export PYTHONPATH="$WS:$GPT_GEAR_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 
 cmd="${1:-}"; shift || true
+if [[ "$cmd" =~ ^(doctor|run|queue|summarize|smoke)$ && ! -d "$GPT_GEAR_ROOT/src/environments" ]]; then
+  echo "[gptgear_claude] GPT-GEAR not found${GPT_GEAR_ROOT:+ at $GPT_GEAR_ROOT}; export GPT_GEAR_ROOT=/path/to/GPT-GEAR" >&2
+  exit 2
+fi
 # --task NAME and --namespace NAME may appear anywhere after the command.
 ARGS=()
 while (($#)); do

@@ -43,11 +43,13 @@ git clone --recurse-submodules https://github.com/whaly-w/omni-gear-isaacsim.git
 | What you need | Variable that points to it | Notes |
 |---|---|---|
 | Isaac Sim 6.2 (standalone install) | `ISAAC_SIM_DIR` | The folder that contains `python.sh`. Only used in the commands you type below. |
-| A [GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR) checkout | `GPT_GEAR_ROOT` | Must have its `codex-mcp` venv built (`.venvs/codex-mcp`, with `gpt-gear` and `mcp` installed), and this repository's patch applied (see [Patch GPT-GEAR](#patch-gpt-gear-once-per-checkout)). |
+| A [GPT-GEAR](https://github.com/6UOOON9/GPT-GEAR) checkout | `GPT_GEAR_ROOT` (optional, see below) | Must have its `codex-mcp` venv built (`.venvs/codex-mcp`, with `gpt-gear` and `mcp` installed), and this repository's patch applied (see [Patch GPT-GEAR](#patch-gpt-gear-once-per-checkout)). |
 | ROS 2 (Jazzy) | `ROS_DISTRO` (default `jazzy`) | Installed under `/opt/ros/<distro>`; the wrapper scripts source it themselves. |
 | Codex CLI or Claude Code | none | Must be on `PATH` and logged in. |
 
-Set at least `ISAAC_SIM_DIR` and `GPT_GEAR_ROOT` for your machine, for example in your shell profile:
+Set `ISAAC_SIM_DIR` for your machine, for example in your shell profile. `GPT_GEAR_ROOT` is optional:
+without it, the wrapper scripts look for GPT-GEAR next to this repository's folder, at `../githubs/GPT-GEAR`
+or `../github_dirs/GPT-GEAR` (the two machines' layouts). Set it if your checkout is elsewhere:
 
 ```bash
 export ISAAC_SIM_DIR=/path/to/isaac-sim-standalone-6.2.0-linux-x86_64
@@ -83,8 +85,8 @@ confirms it.
 - **Changed GPT-GEAR further?** Save the patch again with the same `git diff` command.
 
 The patch holds no machine paths. Those come from `GPT_GEAR_ROOT` and this folder (the wrapper scripts pass it
-as `--env-root`); if this repository sits somewhere other than `/home/whaly/omnitec_ws/omni-gear-isaacsim`, also
-update `env_root` in `configs/queues/*.json`. Details: [docs/architecture.md](docs/architecture.md#changes-inside-gpt-gear).
+as `--env-root`). The queue files hold none either: their `env_root` is `../..`, which GPT-GEAR resolves against
+the queue file's folder, so it is always this repository wherever it is checked out. Details: [docs/architecture.md](docs/architecture.md#changes-inside-gpt-gear).
 
 ### Running
 

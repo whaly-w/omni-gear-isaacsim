@@ -110,6 +110,13 @@ All under the sim's namespace. What each MCP tool call sends and waits for is in
 - Each arm is a 5-DoF SO-101. At a given gripper position its yaw is fixed by the arm's plane,
   `atan2(x - pivot_x, -(y - pivot_y))`. `robot_state` reports it as `<arm>_arm_plane_yaw_rad`.
 - Table-level grasps use a 45° forward-down pitch; straight-down grasps are out of joint range.
+- A target the IK misses by more than 0.008 m is refused (`target_outside_workspace`). One it misses
+  by 0.002–0.008 m is accepted, but GPT-GEAR's controller then stops the arm with `stalled`, since
+  its tolerance is 0.002 m. For those `robot_state` adds `<arm>_reach_limit`:
+  `short_of_target_m`, `joints_at_limit` and `rotation_unreachable` (true when the position alone is
+  reachable, so the requested rotation is the problem, usually a yaw off the arm's plane). It covers
+  that arm's last commanded target and is absent when that target was reachable
+  (`gptgear_isaacsim/native.py`, added 2026-12-21).
 - Each arm reaches about 0.40 m horizontally from its shoulder pivot at table height.
 
 ## Repository layout
